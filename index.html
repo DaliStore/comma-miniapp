@@ -370,7 +370,7 @@
     <div class="home-actions">
       <div class="row-top">
         <button type="button" class="ghost-btn" id="goAbout" style="flex:1;">👤 Об авторе</button>
-        <a class="link-btn" id="supportLinkHome" href="https://t.me/Skarr_wer" target="_blank" rel="noopener" style="flex:1;">💛 Поддержать</a>
+        <a class="link-btn" id="supportLinkHome" href="./support.html" style="flex:1;">💛 Поддержать</a>
       </div>
       <div class="home-footer">🌊 Выигрывай одну волну за раз · StopWave</div>
     </div>
@@ -427,7 +427,7 @@
 
       <div class="row-top">
         <a class="link-btn" id="adminLink" href="https://t.me/Skarr_wer" target="_blank" rel="noopener" style="flex:1;">Написать @Skarr_wer</a>
-        <a class="link-btn" id="supportLinkAbout" href="https://t.me/Skarr_wer" target="_blank" rel="noopener" style="flex:1;">💛 Поддержать</a>
+        <a class="link-btn" id="supportLinkAbout" href="./support.html" style="flex:1;">💛 Поддержать</a>
       </div>
     </div>
   </section>
@@ -519,7 +519,7 @@
         <div class="result-note" id="resultNote"></div>
         <div class="row-top">
           <button type="button" class="ghost-btn" id="closeResultBtn" style="flex:1;">Закрыть</button>
-          <a class="link-btn" id="supportLinkResult" href="https://t.me/Skarr_wer" target="_blank" rel="noopener" style="flex:1;">💛 Поддержать автора</a>
+          <a class="link-btn" id="supportLinkResult" href="./support.html" style="flex:1;">💛 Поддержать автора</a>
         </div>
       </div>
     </div>
@@ -531,8 +531,13 @@
   </section>
 
   <script>
+    const SUPPORT_URL = "./support.html";
     const ADMIN_URL = "https://t.me/Skarr_wer";
-    document.querySelectorAll("#supportLinkHome, #supportLinkAbout, #supportLinkResult, #adminLink")
+
+    document.querySelectorAll("#supportLinkHome, #supportLinkAbout, #supportLinkResult")
+      .forEach(a => { a.href = SUPPORT_URL; });
+
+    document.querySelectorAll("#adminLink")
       .forEach(a => { a.href = ADMIN_URL; });
 
     const tg = window.Telegram?.WebApp;
@@ -573,11 +578,11 @@
           { value: "study", label: "Учёба", icon: "🎓" },
           { value: "work", label: "Работа", icon: "🛠️" },
           { value: "home", label: "Дома", icon: "🏠" },
-          { value: "rest", label: "Отдых", icon: "🛋️" },
-          { value: "walk", label: "Гуляешь", icon: "🚶" },
-          { value: "road", label: "Дорога", icon: "🚌" },
           { value: "workout_zone", label: "До / после тренировки", icon: "🏋️" },
-          { value: "party", label: "Тусовка", icon: "🍻" }
+          { value: "walk", label: "Прогулка", icon: "🚶" },
+          { value: "road", label: "В дороге", icon: "🚌" },
+          { value: "rest_alc", label: "Отдых с алкоголем", icon: "🍻" },
+          { value: "rest_sober", label: "Отдых без алкоголя", icon: "🛋️" }
         ]
       },
       {
@@ -636,10 +641,10 @@
         "15 быстрых приседаний и вопрос вслух: «Какой смысл я получу от чужого картриджа?».",
         "Налей холодной воды или чая и выпей без телефона в руке."
       ],
-      rest: [
-        "Не тянись к карману — сделай 5 длинных выдохов и проверь, реально ли ты устал или просто скучно.",
-        "Потянись всем телом на 15 сек и закрой глаза на 3 вдоха.",
-        "Включи другой трек или ролик, который не ассоциируется с паром."
+      workout_zone: [
+        "Вспомни, как никотин режет дыхалку и выносливость — слей импульс в разминку, подход или восстановление без пара.",
+        "Глоток воды, встряхни руки и держи фокус на теле: до зала или после нагрузки.",
+        "3 глубоких вдоха носом и плавный выдох, чтобы не обесценить тренировку."
       ],
       walk: [
         "Ускорь шаг на 15 сек и обойди ближайшую точку притяжения курильщиков.",
@@ -651,15 +656,15 @@
         "Разомни шею и плечи без резких рывков.",
         "Сделай 4 цикла: вдох 4 сек, выдох 6 сек."
       ],
-      workout_zone: [
-        "Вспомни, как никотин режет дыхалку и выносливость — слей импульс в разминку, подход или восстановление без пара.",
-        "Глоток воды, встряхни руки и держи фокус на теле: до зала или после нагрузки.",
-        "3 глубоких вдоха носом и плавный выдох, чтобы не обесценить тренировку."
-      ],
-      party: [
-        "Возьми в руку стакан воды или лимонада — займи руки.",
-        "Отойди от круга на 15 сек и проверь, не ведёшься ли на чужой импульс.",
+      rest_alc: [
+        "Возьми в руку стакан воды или лимонада — займи руки и не выходи с компанией к дыму.",
+        "Отойди на 15 сек и проверь: ты реально хочешь пар или просто ведёшься на градус?",
         "Скажи себе: «Сначала досмотрю/договорюсь, потом решу»."
+      ],
+      rest_sober: [
+        "Не тянись к карману — сделай 5 длинных выдохов и проверь, реально ли ты устал или просто скучно.",
+        "Потянись всем телом на 15 сек и закрой глаза на 3 вдоха.",
+        "Включи другой трек или ролик, который не ассоциируется с паром."
       ]
     };
 
@@ -757,7 +762,7 @@
       renderStep();
     }
 
-    const KEY = "comma_state_v9";
+    const KEY = "comma_state_v10";
     let state = { waves: 0, triggers: {}, logs: [], startTs: Date.now() };
     try {
       const raw = localStorage.getItem(KEY);
