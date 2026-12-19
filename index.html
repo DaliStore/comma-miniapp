@@ -388,4 +388,47 @@
       wavesEl.textContent = state.waves;
       const entries = Object.entries(state.triggers).sort((a,b) => b[1] - a[1]);
       topTriggerEl.textContent = entries.length ? `${entries[0][0]} (${entries[0][1]})` : "—";
-      log
+      logEl.innerHTML = state.logs.length
+        ? state.logs.slice(0, 5).map(item => `• ${item}`).join("<br>")
+        : "Пока пусто. Нажми «Накрыло», когда появится тяга.";
+      localStorage.setItem(KEY, JSON.stringify(state));
+    }
+
+    document.getElementById("triggers").addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      selectedTrigger = btn.dataset.t;
+    });
+
+    document.getElementById("hitBtn").addEventListener("click", () => {
+      clearInterval(intervalId);
+      let sec = 15;
+      timerEl.textContent = sec;
+      taskEl.textContent = TASKS[Math.floor(Math.random() * TASKS.length)];
+      resetBox.classList.add("show");
+      tg?.HapticFeedback?.impactOccurred("medium");
+
+      intervalId = setInterval(() => {
+        sec -= 1;
+        timerEl.textContent = Math.max(0, sec);
+        if (sec <= 0) clearInterval(intervalId);
+      }, 1000);
+    });
+
+    document.getElementById("doneBtn").addEventListener("click", () => {
+      clearInterval(intervalId);
+      resetBox.classList.remove("show");
+      state.waves += 1;
+      state.triggers[selectedTrigger] = (state.triggers[selectedTrigger] || 0) + 1;
+      const time = new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+      state.logs.unshift(`${time} — ${selectedTrigger}`);
+      tg?.HapticFeedback?.notificationOccurred("success");
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
