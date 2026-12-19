@@ -426,7 +426,7 @@
       </div>
 
       <div class="row-top">
-        <a class="link-btn" id="adminLink" href="https://t.me/Skarr_wer" target="_blank" rel="noopener" style="flex:1;">Написать @Skarr_wer</a>
+        <a class="link-btn" id="adminLink" href="https://t.me/Skarr_wer" style="flex:1;">Написать @Skarr_wer</a>
         <a class="link-btn" id="supportLinkAbout" href="./support.html" style="flex:1;">💛 Поддержать</a>
       </div>
     </div>
@@ -531,17 +531,34 @@
   </section>
 
   <script>
-    const SUPPORT_URL = "./support.html";
+    const SUPPORT_URL = new URL("./support.html", window.location.href).href;
     const ADMIN_URL = "https://t.me/Skarr_wer";
-
-    document.querySelectorAll("#supportLinkHome, #supportLinkAbout, #supportLinkResult")
-      .forEach(a => { a.href = SUPPORT_URL; });
-
-    document.querySelectorAll("#adminLink")
-      .forEach(a => { a.href = ADMIN_URL; });
 
     const tg = window.Telegram?.WebApp;
     try { tg?.ready?.(); tg?.expand?.(); } catch (_) {}
+
+    document.querySelectorAll("#supportLinkHome, #supportLinkAbout, #supportLinkResult")
+      .forEach((a) => {
+        a.href = SUPPORT_URL;
+        a.removeAttribute("target");
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          window.location.assign(SUPPORT_URL);
+        });
+      });
+
+    document.querySelectorAll("#adminLink")
+      .forEach((a) => {
+        a.href = ADMIN_URL;
+        a.removeAttribute("target");
+        a.addEventListener("click", (e) => {
+          if (!tg?.openTelegramLink) return;
+          e.preventDefault();
+          e.stopPropagation();
+          tg.openTelegramLink(ADMIN_URL);
+        });
+      });
 
     function haptic(type, style) {
       try {
