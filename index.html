@@ -3,18 +3,21 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-  <title>Запятая</title>
+  <title>StopWave</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
       --bg: #0c0d10;
       --card: #15171c;
+      --card-hover: #1c1f26;
       --text: #f3f4f6;
       --muted: #9aa0a6;
-      --accent: #e5e7eb;
+      --accent: #f3f4f6;
       --border: rgba(255,255,255,.12);
+      --danger-bg: #1e1618;
+      --danger-border: rgba(255,99,99,.35);
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       padding: 18px;
@@ -24,19 +27,18 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      gap: 14px;
     }
-    .top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 16px;
+
+    .screen { display: none; flex-direction: column; gap: 14px; flex: 1; }
+    .screen.active { display: flex; }
+
+    /* Общие элементы */
+    .label {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .06em;
     }
-    .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
-    .num { font-size: 28px; font-weight: 800; margin-top: 2px; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -46,6 +48,110 @@
       flex-direction: column;
       gap: 12px;
     }
+    .back-btn {
+      align-self: flex-start;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Экран 1: Вход */
+    .hero {
+      margin-top: 24px;
+      margin-bottom: 10px;
+    }
+    .hero-badge {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 8px 0;
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    .hero p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .mode-btn {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 20px;
+      padding: 20px 18px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: transform .08s ease;
+    }
+    .mode-btn:active { transform: scale(.98); }
+    .mode-btn.crave {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+    .mode-emoji {
+      font-size: 30px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .mode-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .mode-sub {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* Экран 2: Знакомство */
+    .intro-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .intro-text {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.5;
+      color: #d7dae0;
+    }
+    .quote-box {
+      border-left: 3px solid var(--text);
+      padding: 4px 0 4px 12px;
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    /* Экран 3: Во время тяги */
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+    .num { font-size: 28px; font-weight: 800; margin-top: 2px; }
     .triggers { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip {
       border: 1px solid var(--border);
@@ -66,8 +172,8 @@
       width: 100%;
       border: 0;
       border-radius: 18px;
-      padding: 22px 16px;
-      font-size: 20px;
+      padding: 20px 16px;
+      font-size: 19px;
       font-weight: 800;
       background: var(--accent);
       color: var(--bg);
@@ -99,110 +205,110 @@
   </style>
 </head>
 <body>
-  <div class="top">
-    <div>
-      <div class="label">Сбито волн</div>
-      <div class="num" id="wavesCount">0</div>
-    </div>
-    <div style="text-align:right">
-      <div class="label">Частый триггер</div>
-      <div style="font-size:15px;font-weight:700;margin-top:6px" id="topTrigger">—</div>
-    </div>
-  </div>
 
-  <div class="card">
-    <div class="label">Что сейчас запустило тягу?</div>
-    <div class="triggers" id="triggers">
-      <button class="chip active" data-t="Смена / переход">Смена / переход</button>
-      <button class="chip" data-t="Скука">Скука</button>
-      <button class="chip" data-t="После еды">После еды</button>
-      <button class="chip" data-t="Увидел у других">Увидел у других</button>
-      <button class="chip" data-t="Злость / тильт">Злость / тильт</button>
+  <!-- ЭКРАН 1: ВХОД / ВЫБОР РЕЖИМА -->
+  <section class="screen active" id="screenHome">
+    <div class="hero">
+      <div class="hero-badge">StopWave</div>
+      <h1>Зачем ты здесь сейчас?</h1>
+      <p>Выбери режим — без лишней воды.</p>
     </div>
 
-    <button class="main-btn" id="hitBtn">НАКРЫЛО — СБРОС 15 СЕК</button>
+    <button class="mode-btn" id="goIntro">
+      <span class="mode-emoji">👀</span>
+      <div>
+        <div class="mode-title">Первый раз здесь</div>
+        <div class="mode-sub">Узнать, как это работает и зачем вообще бросать</div>
+      </div>
+    </button>
 
-    <div class="reset-box" id="resetBox">
-      <div class="label">Запятая без пара</div>
-      <div class="timer" id="timer">15</div>
-      <div class="task" id="taskText"></div>
-      <button class="done-btn" id="doneBtn">Отпустило (+1 волна)</button>
+    <button class="mode-btn crave" id="goCrave">
+      <span class="mode-emoji">⚡</span>
+      <div>
+        <div class="mode-title">Тянет покурить</div>
+        <div class="mode-sub">Быстро сбить волну за 15 секунд и не сорваться</div>
+      </div>
+    </button>
+  </section>
+
+  <!-- ЭКРАН 2: ПЕРВОЕ ЗНАКОМСТВО -->
+  <section class="screen" id="screenIntro">
+    <button class="back-btn" data-back>← Назад</button>
+
+    <div class="card">
+      <div class="label">Почему вообще стоит бросать</div>
+      <h2 class="intro-title">Ты не отдыхаешь — ты просто глушишь паузу</h2>
+      <p class="intro-text">
+        Если стал замечать апатию, просадку энергии и ощущение, что без никотина день будто не двигается — это не характер испортился. Мозг просто привык получать быструю «запятую» вместо реальной перезагрузки.
+      </p>
     </div>
-  </div>
 
-  <div class="card">
-    <div class="label">Последние волны</div>
-    <div class="log" id="logText">Пока пусто. Нажми «Накрыло», когда появится тяга.</div>
-  </div>
+    <div class="card">
+      <div class="label">Мини-совет от себя</div>
+      <div class="quote-box">
+        Не пытайся бросить «навсегда с понедельника». Твоя задача — выигрывать одну волну тяги за раз. Переждал 15 секунд, переключился делом — значит уже победил.
+      </div>
+      <button class="main-btn" id="introToCrave">Понял, открыть режим тяги ⚡</button>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 3: ВО ВРЕМЯ ТЯГИ -->
+  <section class="screen" id="screenCrave">
+    <button class="back-btn" data-back>← Назад</button>
+
+    <div class="top">
+      <div>
+        <div class="label">Сбито волн</div>
+        <div class="num" id="wavesCount">0</div>
+      </div>
+      <div style="text-align:right">
+        <div class="label">Частый триггер</div>
+        <div style="font-size:15px;font-weight:700;margin-top:6px" id="topTrigger">—</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="label">Что сейчас запустило тягу?</div>
+      <div class="triggers" id="triggers">
+        <button class="chip active" data-t="Смена / переход">Смена / переход</button>
+        <button class="chip" data-t="Скука">Скука</button>
+        <button class="chip" data-t="После еды">После еды</button>
+        <button class="chip" data-t="Увидел у других">Увидел у других</button>
+        <button class="chip" data-t="Злость / тильт">Злость / тильт</button>
+      </div>
+
+      <button class="main-btn" id="hitBtn">НАКРЫЛО — СБРОС 15 СЕК</button>
+
+      <div class="reset-box" id="resetBox">
+        <div class="label">Запятая без пара</div>
+        <div class="timer" id="timer">15</div>
+        <div class="task" id="taskText"></div>
+        <button class="done-btn" id="doneBtn">Отпустило (+1 волна)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="label">Последние волны</div>
+      <div class="log" id="logText">Пока пусто. Нажми «Накрыло», когда появится тяга.</div>
+    </div>
+  </section>
 
   <script>
     const tg = window.Telegram?.WebApp;
     if (tg) { tg.ready(); tg.expand(); }
 
-    const TASKS = [
-      "Встань, сделай 10 глубоких вдохов с длинным выдохом и смени позу.",
-      "Выпей стакан холодной воды или глоток чая и посмотри вдаль на 15 секунд.",
-      "Сделай 15 быстрых приседаний или упор лёжа, чтобы сбить статику.",
-      "Сожми кулаки на 5 секунд, разожми и посчитай от 100 назад с шагом 7."
-    ];
+    const screens = {
+      home: document.getElementById("screenHome"),
+      intro: document.getElementById("screenIntro"),
+      crave: document.getElementById("screenCrave")
+    };
 
-    const KEY = "comma_state_v1";
-    const state = JSON.parse(localStorage.getItem(KEY) || '{"waves":0,"triggers":{},"logs":[]}');
-    let selectedTrigger = "Смена / переход";
-    let intervalId = null;
-
-    const wavesEl = document.getElementById("wavesCount");
-    const topTriggerEl = document.getElementById("topTrigger");
-    const logEl = document.getElementById("logText");
-    const resetBox = document.getElementById("resetBox");
-    const timerEl = document.getElementById("timer");
-    const taskEl = document.getElementById("taskText");
-
-    function render() {
-      wavesEl.textContent = state.waves;
-      const entries = Object.entries(state.triggers).sort((a,b) => b[1] - a[1]);
-      topTriggerEl.textContent = entries.length ? `${entries[0][0]} (${entries[0][1]})` : "—";
-      logEl.innerHTML = state.logs.length
-        ? state.logs.slice(0, 5).map(item => `• ${item}`).join("<br>")
-        : "Пока пусто. Нажми «Накрыло», когда появится тяга.";
-      localStorage.setItem(KEY, JSON.stringify(state));
+    function showScreen(name) {
+      Object.values(screens).forEach(s => s.classList.remove("active"));
+      screens[name].classList.add("active");
+      tg?.HapticFeedback?.selectionChanged?.();
     }
 
-    document.getElementById("triggers").addEventListener("click", (e) => {
-      const btn = e.target.closest(".chip");
-      if (!btn) return;
-      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-      btn.classList.add("active");
-      selectedTrigger = btn.dataset.t;
-    });
-
-    document.getElementById("hitBtn").addEventListener("click", () => {
-      clearInterval(intervalId);
-      let sec = 15;
-      timerEl.textContent = sec;
-      taskEl.textContent = TASKS[Math.floor(Math.random() * TASKS.length)];
-      resetBox.classList.add("show");
-      tg?.HapticFeedback?.impactOccurred("medium");
-
-      intervalId = setInterval(() => {
-        sec -= 1;
-        timerEl.textContent = Math.max(0, sec);
-        if (sec <= 0) clearInterval(intervalId);
-      }, 1000);
-    });
-
-    document.getElementById("doneBtn").addEventListener("click", () => {
-      clearInterval(intervalId);
-      resetBox.classList.remove("show");
-      state.waves += 1;
-      state.triggers[selectedTrigger] = (state.triggers[selectedTrigger] || 0) + 1;
-      const time = new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
-      state.logs.unshift(`${time} — ${selectedTrigger}`);
-      tg?.HapticFeedback?.notificationOccurred("success");
-      render();
-    });
-
-    render();
-  </script>
-</body>
-</html>
+    document.getElementById("goIntro").addEventListener("click", () => showScreen("intro"));
+    document.getElementById("goCrave").addEventListener("click", () => showScreen("crave"));
+    document.getElementById("introToCrave").addEvent
