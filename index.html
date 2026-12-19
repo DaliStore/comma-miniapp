@@ -8,14 +8,15 @@
   <style>
     :root {
       --bg: #0c0d10;
-      --card: #15171c;
-      --card-hover: #1c1f26;
+      --card: #14171f;
       --text: #f3f4f6;
-      --muted: #9aa0a6;
+      --muted: #9aa2b1;
       --accent: #f3f4f6;
       --border: rgba(255,255,255,.12);
-      --danger-bg: #1e1618;
-      --danger-border: rgba(255,99,99,.35);
+      --intro-bg: #151924;
+      --intro-border: rgba(110,145,255,.28);
+      --crave-bg: #1d1316;
+      --crave-border: rgba(255,99,99,.36);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -32,7 +33,6 @@
     .screen { display: none; flex-direction: column; gap: 14px; flex: 1; }
     .screen.active { display: flex; }
 
-    /* Общие элементы */
     .label {
       font-size: 12px;
       color: var(--muted);
@@ -54,24 +54,26 @@
       background: var(--card);
       color: var(--text);
       border-radius: 12px;
-      padding: 8px 14px;
+      padding: 9px 14px;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
     }
+    .back-btn:active { transform: scale(.97); }
 
     /* Экран 1: Вход */
     .hero {
-      margin-top: 24px;
-      margin-bottom: 10px;
+      margin-top: 16px;
+      margin-bottom: 6px;
     }
     .hero-badge {
       display: inline-block;
       font-size: 12px;
-      color: var(--muted);
+      color: #c8d0de;
+      background: rgba(255,255,255,.04);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 5px 12px;
+      padding: 6px 12px;
       margin-bottom: 14px;
     }
     .hero h1 {
@@ -86,39 +88,71 @@
       color: var(--muted);
       line-height: 1.45;
     }
+
     .mode-btn {
       width: 100%;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      border-radius: 20px;
-      padding: 20px 18px;
+      border-radius: 22px;
+      padding: 18px;
       text-align: left;
       cursor: pointer;
       display: flex;
-      align-items: center;
+      flex-direction: column;
       gap: 14px;
-      transition: transform .08s ease;
+      transition: transform .08s ease, border-color .15s ease;
+    }
+    .mode-btn.intro {
+      background: var(--intro-bg);
+      border-color: var(--intro-border);
+      box-shadow: 0 0 28px rgba(80,115,230,.12);
+    }
+    .mode-btn.crave {
+      background: var(--crave-bg);
+      border-color: var(--crave-border);
+      box-shadow: 0 0 28px rgba(235,75,75,.12);
     }
     .mode-btn:active { transform: scale(.98); }
-    .mode-btn.crave {
-      background: var(--danger-bg);
-      border-color: var(--danger-border);
+
+    .mode-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
     }
     .mode-emoji {
-      font-size: 30px;
-      line-height: 1;
+      font-size: 28px;
+      line-height: 1.1;
       flex-shrink: 0;
     }
     .mode-title {
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 800;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
     .mode-sub {
+      font-size: 14px;
+      color: #c8ceda;
+      line-height: 1.4;
+    }
+    .mode-foot {
+      border-top: 1px solid rgba(255,255,255,.09);
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .mode-btn.intro .mode-foot { color: #8fb0ff; }
+    .mode-btn.crave .mode-foot { color: #ff8b8b; }
+
+    .home-footer {
+      margin-top: auto;
+      padding-top: 16px;
+      text-align: center;
       font-size: 13px;
       color: var(--muted);
-      line-height: 1.35;
     }
 
     /* Экран 2: Знакомство */
@@ -172,8 +206,8 @@
       width: 100%;
       border: 0;
       border-radius: 18px;
-      padding: 20px 16px;
-      font-size: 19px;
+      padding: 18px 16px;
+      font-size: 18px;
       font-weight: 800;
       background: var(--accent);
       color: var(--bg);
@@ -206,55 +240,69 @@
 </head>
 <body>
 
-  <!-- ЭКРАН 1: ВХОД / ВЫБОР РЕЖИМА -->
+  <!-- ЭКРАН 1: ВХОД -->
   <section class="screen active" id="screenHome">
     <div class="hero">
-      <div class="hero-badge">StopWave</div>
+      <div class="hero-badge">StopWave · Твой контроль</div>
       <h1>Зачем ты здесь сейчас?</h1>
-      <p>Выбери режим — без лишней воды.</p>
+      <p>Выбери сценарий — без иллюзий и лишней воды.</p>
     </div>
 
-    <button class="mode-btn" id="goIntro">
-      <span class="mode-emoji">👀</span>
-      <div>
-        <div class="mode-title">Первый раз здесь</div>
-        <div class="mode-sub">Узнать, как это работает и зачем вообще бросать</div>
+    <button type="button" class="mode-btn intro" id="goIntro">
+      <div class="mode-head">
+        <span class="mode-emoji">👀</span>
+        <div>
+          <div class="mode-title">Я просто зашёл глянуть</div>
+          <div class="mode-sub">Узнай, как никотин крадёт твою энергию, почему наступает апатия и как вернуть контроль без драмы.</div>
+        </div>
+      </div>
+      <div class="mode-foot">
+        <span>Займёт 1 минуту · Мини-совет внутри</span>
+        <span>→</span>
       </div>
     </button>
 
-    <button class="mode-btn crave" id="goCrave">
-      <span class="mode-emoji">⚡</span>
-      <div>
-        <div class="mode-title">Тянет покурить</div>
-        <div class="mode-sub">Быстро сбить волну за 15 секунд и не сорваться</div>
+    <button type="button" class="mode-btn crave" id="goCrave">
+      <div class="mode-head">
+        <span class="mode-emoji">⚡</span>
+        <div>
+          <div class="mode-title">Накрыло / Тянет покурить</div>
+          <div class="mode-sub">Реальные действия, которые переключат мозг прямо сейчас. Сброс за 15 секунд под любую ситуацию.</div>
+        </div>
+      </div>
+      <div class="mode-foot">
+        <span>Экстренный сброс · Сбить волну тяги</span>
+        <span>→</span>
       </div>
     </button>
+
+    <div class="home-footer">🌊 Выигрывай одну волну за раз · StopWave</div>
   </section>
 
-  <!-- ЭКРАН 2: ПЕРВОЕ ЗНАКОМСТВО -->
+  <!-- ЭКРАН 2: ЗНАКОМСТВО -->
   <section class="screen" id="screenIntro">
-    <button class="back-btn" data-back>← Назад</button>
+    <button type="button" class="back-btn" data-back>← Назад</button>
 
     <div class="card">
       <div class="label">Почему вообще стоит бросать</div>
       <h2 class="intro-title">Ты не отдыхаешь — ты просто глушишь паузу</h2>
       <p class="intro-text">
-        Если стал замечать апатию, просадку энергии и ощущение, что без никотина день будто не двигается — это не характер испортился. Мозг просто привык получать быструю «запятую» вместо реальной перезагрузки.
+        Если замечаешь апатию, просадку энергии и ощущение, что без никотина день будто не двигается — это не характер сломался. Мозг просто привык получать дешёвую «запятую» вместо реального восстановления.
       </p>
     </div>
 
     <div class="card">
       <div class="label">Мини-совет от себя</div>
       <div class="quote-box">
-        Не пытайся бросить «навсегда с понедельника». Твоя задача — выигрывать одну волну тяги за раз. Переждал 15 секунд, переключился делом — значит уже победил.
+        Не пытайся бросить «навсегда с понедельника». Твоя задача — выигрывать одну волну тяги за раз. Переждал 15 секунд, сменил состояние — значит уже взял верх.
       </div>
-      <button class="main-btn" id="introToCrave">Понял, открыть режим тяги ⚡</button>
+      <button type="button" class="main-btn" id="introToCrave">Понял, открыть режим тяги ⚡</button>
     </div>
   </section>
 
   <!-- ЭКРАН 3: ВО ВРЕМЯ ТЯГИ -->
   <section class="screen" id="screenCrave">
-    <button class="back-btn" data-back>← Назад</button>
+    <button type="button" class="back-btn" data-back>← Назад</button>
 
     <div class="top">
       <div>
@@ -270,20 +318,20 @@
     <div class="card">
       <div class="label">Что сейчас запустило тягу?</div>
       <div class="triggers" id="triggers">
-        <button class="chip active" data-t="Смена / переход">Смена / переход</button>
-        <button class="chip" data-t="Скука">Скука</button>
-        <button class="chip" data-t="После еды">После еды</button>
-        <button class="chip" data-t="Увидел у других">Увидел у других</button>
-        <button class="chip" data-t="Злость / тильт">Злость / тильт</button>
+        <button type="button" class="chip active" data-t="Смена / переход">Смена / переход</button>
+        <button type="button" class="chip" data-t="Скука">Скука</button>
+        <button type="button" class="chip" data-t="После еды">После еды</button>
+        <button type="button" class="chip" data-t="Увидел у других">Увидел у других</button>
+        <button type="button" class="chip" data-t="Злость / тильт">Злость / тильт</button>
       </div>
 
-      <button class="main-btn" id="hitBtn">НАКРЫЛО — СБРОС 15 СЕК</button>
+      <button type="button" class="main-btn" id="hitBtn">НАКРЫЛО — СБРОС 15 СЕК</button>
 
       <div class="reset-box" id="resetBox">
         <div class="label">Запятая без пара</div>
         <div class="timer" id="timer">15</div>
         <div class="task" id="taskText"></div>
-        <button class="done-btn" id="doneBtn">Отпустило (+1 волна)</button>
+        <button type="button" class="done-btn" id="doneBtn">Отпустило (+1 волна)</button>
       </div>
     </div>
 
@@ -306,6 +354,7 @@
     function showScreen(name) {
       Object.values(screens).forEach(s => s.classList.remove("active"));
       screens[name].classList.add("active");
+      window.scrollTo({ top: 0, behavior: "instant" });
       tg?.HapticFeedback?.selectionChanged?.();
     }
 
@@ -339,47 +388,4 @@
       wavesEl.textContent = state.waves;
       const entries = Object.entries(state.triggers).sort((a,b) => b[1] - a[1]);
       topTriggerEl.textContent = entries.length ? `${entries[0][0]} (${entries[0][1]})` : "—";
-      logEl.innerHTML = state.logs.length
-        ? state.logs.slice(0, 5).map(item => `• ${item}`).join("<br>")
-        : "Пока пусто. Нажми «Накрыло», когда появится тяга.";
-      localStorage.setItem(KEY, JSON.stringify(state));
-    }
-
-    document.getElementById("triggers").addEventListener("click", (e) => {
-      const btn = e.target.closest(".chip");
-      if (!btn) return;
-      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-      btn.classList.add("active");
-      selectedTrigger = btn.dataset.t;
-    });
-
-    document.getElementById("hitBtn").addEventListener("click", () => {
-      clearInterval(intervalId);
-      let sec = 15;
-      timerEl.textContent = sec;
-      taskEl.textContent = TASKS[Math.floor(Math.random() * TASKS.length)];
-      resetBox.classList.add("show");
-      tg?.HapticFeedback?.impactOccurred("medium");
-
-      intervalId = setInterval(() => {
-        sec -= 1;
-        timerEl.textContent = Math.max(0, sec);
-        if (sec <= 0) clearInterval(intervalId);
-      }, 1000);
-    });
-
-    document.getElementById("doneBtn").addEventListener("click", () => {
-      clearInterval(intervalId);
-      resetBox.classList.remove("show");
-      state.waves += 1;
-      state.triggers[selectedTrigger] = (state.triggers[selectedTrigger] || 0) + 1;
-      const time = new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
-      state.logs.unshift(`${time} — ${selectedTrigger}`);
-      tg?.HapticFeedback?.notificationOccurred("success");
-      render();
-    });
-
-    render();
-  </script>
-</body>
-</html>
+      log
