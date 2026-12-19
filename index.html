@@ -67,7 +67,6 @@
     .ghost-btn { color: var(--muted); }
     .back-btn:active, .ghost-btn:active { transform: scale(.97); }
 
-    /* Экран 1: Вход */
     .hero { margin-top: 16px; margin-bottom: 6px; }
     .hero-badge {
       display: inline-block;
@@ -124,12 +123,10 @@
     .mode-btn.crave .mode-foot { color: #ff8b8b; }
     .home-footer { margin-top: auto; padding-top: 16px; text-align: center; font-size: 13px; color: var(--muted); }
 
-    /* Экран 2: Знакомство */
     .intro-title { margin: 0; font-size: 20px; font-weight: 800; }
     .intro-text { margin: 0; font-size: 15px; line-height: 1.5; color: #d7dae0; }
     .quote-box { border-left: 3px solid var(--text); padding: 4px 0 4px 12px; font-size: 14px; color: var(--text); line-height: 1.45; }
 
-    /* Экран 3: Во время тяги + быстрый тестик */
     .top {
       display: flex;
       justify-content: space-between;
@@ -142,11 +139,7 @@
     .num { font-size: 28px; font-weight: 800; margin-top: 2px; }
 
     .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .step-pill {
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(255,255,255,.12);
-    }
+    .step-pill { height: 5px; border-radius: 999px; background: rgba(255,255,255,.12); }
     .step-pill.done { background: #8fb0ff; }
     .step-pill.active { background: var(--text); }
 
@@ -220,7 +213,6 @@
 </head>
 <body>
 
-  <!-- ЭКРАН 1: ВХОД -->
   <section class="screen active" id="screenHome">
     <div class="hero">
       <div class="hero-badge">StopWave · Твой контроль</div>
@@ -259,7 +251,6 @@
     <div class="home-footer">🌊 Выигрывай одну волну за раз · StopWave</div>
   </section>
 
-  <!-- ЭКРАН 2: ЗНАКОМСТВО -->
   <section class="screen" id="screenIntro">
     <button type="button" class="back-btn" data-back>← Назад</button>
     <div class="card">
@@ -278,7 +269,6 @@
     </div>
   </section>
 
-  <!-- ЭКРАН 3: ВО ВРЕМЯ ТЯГИ -->
   <section class="screen" id="screenCrave">
     <div class="row-top">
       <button type="button" class="back-btn" data-back>← Назад</button>
@@ -296,7 +286,6 @@
       </div>
     </div>
 
-    <!-- ШАГ 1-3: БЫСТРЫЙ ТЕСТИК -->
     <div class="card" id="quizCard">
       <div class="steps">
         <div class="step-pill active" id="pill0"></div>
@@ -309,7 +298,6 @@
       <div class="choices" id="choicesBox"></div>
     </div>
 
-    <!-- РЕЗУЛЬТАТ ТЕСТИКА + СБРОС 15 СЕК -->
     <div class="card" id="actionCard" style="display:none;">
       <div class="row-top">
         <div class="label">Протокол под ситуацию</div>
@@ -418,25 +406,4 @@
         after_meal: "Холодный глоток воды (если есть) и 15 секунд ровного шага без экрана."
       },
       home: {
-        boredom: "Умойся прохладной водой и сразу открой задачу, которую откладывал (хотя бы на 1 минуту).",
-        stress: "Холодная вода на запястья/лицо + 15 секунд тишины без уведомлений.",
-        apathy: "Открой окно на 15 секунд, сделай 10 глубоких вдохов и смени место.",
-        after_meal: "Сразу убери кружку/тарелку и завари чай — разорви связку «еда → пар»."
-      }
-    };
-
-    const picks = { location: null, state: null, context: null };
-    let currentStep = 0;
-
-    const quizCard = document.getElementById("quizCard");
-    const actionCard = document.getElementById("actionCard");
-    const choicesBox = document.getElementById("choicesBox");
-    const summaryTags = document.getElementById("summaryTags");
-    const resetBox = document.getElementById("resetBox");
-    const timerEl = document.getElementById("timer");
-    const taskEl = document.getElementById("taskText");
-
-    function getProtocolText() {
-      const loc = picks.location || "busy";
-      const st = picks.state || "boredom";
-      return PROTOCOLS[loc]?.[st] || "Встань, сделай
+        boredom:
