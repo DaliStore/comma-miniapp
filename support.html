@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Поддержка StopWave</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #0c0d10;
+      --card: #14171f;
+      --text: #f3f4f6;
+      --muted: #9aa2b1;
+      --border: rgba(255,255,255,.12);
+      --accent: #f3f4f6;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 18px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .label {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    h1 { margin: 0; font-size: 24px; font-weight: 800; }
+    p { margin: 0; font-size: 14px; line-height: 1.5; color: #d7dae0; }
+    .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .amt-btn {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .amt-btn.active {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+    }
+    input {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: #0d1017;
+      color: var(--text);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 15px;
+      outline: none;
+    }
+    .box {
+      background: rgba(255,255,255,.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .main-btn, a.btn {
+      width: 100%;
+      border: 0;
+      border-radius: 16px;
+      padding: 15px;
+      font-size: 16px;
+      font-weight: 800;
+      background: var(--accent);
+      color: var(--bg);
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      display: inline-block;
+    }
+    a.ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 700;
+    }
+    .status { font-size: 13px; color: #8fb0ff; min-height: 18px; }
+    .steps { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="label">StopWave · Добровольная поддержка</div>
+    <h1>Поддержать проект</h1>
+    <p>Базовый протокол остаётся бесплатным. Если хочешь отблагодарить за инструмент — выбери сумму и переведи через СБП в Сбер.</p>
+  </div>
+
+  <div class="card">
+    <div class="label">1. Сумма</div>
+    <div class="row" id="presets">
+      <button type="button" class="amt-btn" data-amt="50">50 ₽</button>
+      <button type="button" class="amt-btn active" data-amt="100">100 ₽</button>
+      <button type="button" class="amt-btn" data-amt="200">200 ₽</button>
+      <button type="button" class="amt-btn" data-amt="300">300 ₽</button>
+    </div>
+    <input type="number" id="amtInput" min="10" step="10" value="100" placeholder="Или укажи свою сумму в ₽" />
+
+    <div class="box">
+      <div>Получатель: <strong>Данила Р.</strong></div>
+      <div>Банк по умолчанию: <strong>Сбер</strong></div>
+      <div>Телефон СБП: <strong id="phoneView">89200230039</strong></div>
+    </div>
+
+    <button type="button" class="main-btn" id="copyBtn">Скопировать номер для СБП (100 ₽)</button>
+    <div class="status" id="statusText"></div>
+
+    <ol class="steps">
+      <li>Нажми кнопку выше — номер <strong>89200230039</strong> скопируется.</li>
+      <li>Открой <strong>Сбер</strong> (или другой банк) → <strong>Перевод по СБП</strong>.</li>
+      <li>Вставь номер, проверь получателя <strong>Данила Р.</strong> и укажи выбранную сумму.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <div class="label">Запасной вариант</div>
+    <a class="btn ghost" href="https://t.me/Skarr_wer" target="_blank" rel="noopener">Написать @Skarr_wer в Telegram</a>
+    <a class="btn ghost" href="./index.html">← Вернуться в StopWave</a>
+  </div>
+
+  <script>
+    const SBP_PHONE = "89200230039";
+    const tg = window.Telegram?.WebApp;
+    try { tg?.ready?.(); tg?.expand?.(); } catch (_) {}
+
+    const phoneView = document.getElementById("phoneView");
+    const amtInput = document.getElementById("amtInput");
+    const copyBtn = document.getElementById("copyBtn");
+    const statusText = document.getElementById("statusText");
+    const presets = document.getElementById("presets");
+
+    phoneView.textContent = SBP_PHONE;
+
+    function currentAmount() {
+      return Math.max(1, Number(amtInput.value) || 100);
+    }
+
+    function syncButton() {
+      copyBtn.textContent = `Скопировать номер для СБП (${currentAmount()} ₽)`;
+    }
+
+    presets.addEventListener("click", (e) => {
+      const btn = e.target.closest(".amt-btn");
+      if (!btn) return;
+      presets.querySelectorAll(".amt-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      amtInput.value = btn.dataset.amt;
+      syncButton();
+    });
+
+    amtInput.addEventListener("input", () => {
+      presets.querySelectorAll(".amt-btn").forEach(b => b.classList.remove("active"));
+      syncButton();
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      const amt = currentAmount();
+      try {
+        await navigator.clipboard?.writeText(SBP_PHONE);
+        statusText.textContent = `Номер 89200230039 скопирован. В Сбере переведи ${amt} ₽ через СБП.`;
+      } catch (_) {
+        statusText.textContent = `Скопируй вручную: ${SBP_PHONE} · сумма ${amt} ₽.`;
+      }
+      try { tg?.HapticFeedback?.notificationOccurred?.("success"); } catch (_) {}
+    });
+
+    syncButton();
+  </script>
+</body>
+</html>
