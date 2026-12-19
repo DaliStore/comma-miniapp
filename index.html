@@ -53,8 +53,10 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
-    .back-btn, .ghost-btn {
+    button, a.link-btn { touch-action: manipulation; position: relative; z-index: 2; }
+    .back-btn, .ghost-btn, a.link-btn {
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
@@ -63,12 +65,17 @@
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
     .ghost-btn { color: var(--muted); }
-    .back-btn:active, .ghost-btn:active { transform: scale(.97); }
+    .back-btn:active, .ghost-btn:active, a.link-btn:active { transform: scale(.97); }
 
-    /* Экран 1: Вход */
-    .hero { margin-top: 16px; margin-bottom: 6px; }
+    /* Экран 1: Главная */
+    .hero { margin-top: 12px; margin-bottom: 4px; }
     .hero-badge {
       display: inline-block;
       font-size: 12px;
@@ -77,7 +84,7 @@
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 6px 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .hero h1 { margin: 0 0 8px 0; font-size: 30px; font-weight: 800; line-height: 1.15; }
     .hero p { margin: 0; font-size: 15px; color: var(--muted); line-height: 1.45; }
@@ -96,16 +103,8 @@
       gap: 14px;
       transition: transform .08s ease;
     }
-    .mode-btn.intro {
-      background: var(--intro-bg);
-      border-color: var(--intro-border);
-      box-shadow: 0 0 28px rgba(80,115,230,.12);
-    }
-    .mode-btn.crave {
-      background: var(--crave-bg);
-      border-color: var(--crave-border);
-      box-shadow: 0 0 28px rgba(235,75,75,.12);
-    }
+    .mode-btn.intro { background: var(--intro-bg); border-color: var(--intro-border); }
+    .mode-btn.crave { background: var(--crave-bg); border-color: var(--crave-border); }
     .mode-btn:active { transform: scale(.98); }
     .mode-head { display: flex; align-items: flex-start; gap: 14px; }
     .mode-emoji { font-size: 28px; line-height: 1.1; flex-shrink: 0; }
@@ -122,14 +121,95 @@
     }
     .mode-btn.intro .mode-foot { color: #8fb0ff; }
     .mode-btn.crave .mode-foot { color: #ff8b8b; }
-    .home-footer { margin-top: auto; padding-top: 16px; text-align: center; font-size: 13px; color: var(--muted); }
 
-    /* Экран 2: Знакомство */
+    .home-actions {
+      margin-top: auto;
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .home-footer { text-align: center; font-size: 13px; color: var(--muted); }
+
+    /* Экран «Об авторе» */
+    .author-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .author-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #27324d, #181c26);
+      border: 1px solid rgba(143,176,255,.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 800;
+      color: #8fb0ff;
+      flex-shrink: 0;
+    }
+    .author-name { margin: 0; font-size: 22px; font-weight: 800; }
+    .author-role { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+
+    .author-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .author-stat {
+      background: rgba(255,255,255,.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .author-stat .big {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .author-stat .big.accent { color: #8fb0ff; }
+    .author-stat .small {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.25;
+    }
+
+    .story-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .story-step {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: rgba(255,255,255,.025);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .story-ico { font-size: 18px; line-height: 1.3; flex-shrink: 0; }
+    .story-txt { font-size: 14px; line-height: 1.48; color: #d7dae0; }
+    .story-txt strong { color: var(--text); }
+
     .intro-title { margin: 0; font-size: 20px; font-weight: 800; }
     .intro-text { margin: 0; font-size: 15px; line-height: 1.5; color: #d7dae0; }
-    .quote-box { border-left: 3px solid var(--text); padding: 4px 0 4px 12px; font-size: 14px; color: var(--text); line-height: 1.45; }
+    .quote-box { border-left: 3px solid #8fb0ff; padding: 6px 0 6px 12px; font-size: 14px; color: var(--text); line-height: 1.48; }
 
-    /* Экран 3: Во время тяги + быстрый тестик */
+    .stat-pill-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .stat-mini {
+      background: rgba(255,255,255,.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .stat-mini .val { font-size: 18px; font-weight: 800; margin-top: 4px; }
+
     .top {
       display: flex;
       justify-content: space-between;
@@ -141,12 +221,8 @@
     }
     .num { font-size: 28px; font-weight: 800; margin-top: 2px; }
 
-    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .step-pill {
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(255,255,255,.12);
-    }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .step-pill { height: 5px; border-radius: 999px; background: rgba(255,255,255,.12); }
     .step-pill.done { background: #8fb0ff; }
     .step-pill.active { background: var(--text); }
 
@@ -171,6 +247,18 @@
     }
     .choice-btn:active { transform: scale(.98); background: rgba(255,255,255,.09); }
 
+    .why-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: #0d1017;
+      color: var(--text);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 15px;
+      outline: none;
+    }
+    .why-input:focus { border-color: rgba(255,255,255,.35); }
+
     .summary-tags { display: flex; flex-wrap: wrap; gap: 6px; }
     .tag {
       font-size: 12px;
@@ -179,6 +267,20 @@
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 5px 10px;
+    }
+    .breakdown {
+      border-left: 3px solid #8fb0ff;
+      padding: 6px 0 6px 12px;
+      font-size: 14px;
+      line-height: 1.45;
+      color: #d7dae0;
+    }
+    .user-why {
+      font-size: 13px;
+      color: var(--muted);
+      background: rgba(255,255,255,.03);
+      border-radius: 12px;
+      padding: 10px 12px;
     }
 
     .main-btn {
@@ -215,17 +317,31 @@
       font-weight: 700;
       cursor: pointer;
     }
+
+    .result-modal {
+      display: none;
+      border: 1px solid rgba(143,176,255,.35);
+      background: #121722;
+      border-radius: 18px;
+      padding: 16px;
+      gap: 10px;
+      flex-direction: column;
+    }
+    .result-modal.show { display: flex; }
+    .result-title { font-size: 18px; font-weight: 800; margin: 0; }
+    .result-note { font-size: 13px; color: var(--muted); line-height: 1.45; }
+
     .log { font-size: 13px; color: var(--muted); line-height: 1.5; }
   </style>
 </head>
 <body>
 
-  <!-- ЭКРАН 1: ВХОД -->
+  <!-- ЭКРАН 1: ГЛАВНАЯ -->
   <section class="screen active" id="screenHome">
     <div class="hero">
       <div class="hero-badge">StopWave · Твой контроль</div>
       <h1>Зачем ты здесь сейчас?</h1>
-      <p>Выбери сценарий — без иллюзий и лишней воды.</p>
+      <p>Бесплатный карманный протокол — без платных стен.</p>
     </div>
 
     <button type="button" class="mode-btn intro" id="goIntro">
@@ -247,7 +363,7 @@
         <span class="mode-emoji">⚡</span>
         <div>
           <div class="mode-title">Накрыло / Тянет покурить</div>
-          <div class="mode-sub">Реальные действия, которые переключат мозг прямо сейчас. Сброс за 15 секунд под любую ситуацию.</div>
+          <div class="mode-sub">4 коротких шага + разбор + сброс за 15 секунд. За 2–3 минуты пик тяги обычно спадает.</div>
         </div>
       </div>
       <div class="mode-foot">
@@ -256,10 +372,73 @@
       </div>
     </button>
 
-    <div class="home-footer">🌊 Выигрывай одну волну за раз · StopWave</div>
+    <div class="home-actions">
+      <div class="row-top">
+        <button type="button" class="ghost-btn" id="goAbout" style="flex:1;">👤 Об авторе</button>
+        <a class="link-btn" id="supportLinkHome" href="https://t.me/your_admin_username" target="_blank" rel="noopener" style="flex:1;">💛 Поддержать</a>
+      </div>
+      <div class="home-footer">🌊 Выигрывай одну волну за раз · StopWave</div>
+    </div>
   </section>
 
-  <!-- ЭКРАН 2: ЗНАКОМСТВО -->
+  <!-- ЭКРАН 2: ОБ АВТОРЕ -->
+  <section class="screen" id="screenAbout">
+    <button type="button" class="back-btn" data-back>← Назад</button>
+
+    <div class="card">
+      <div class="author-header">
+        <div class="author-avatar">Д</div>
+        <div>
+          <h2 class="author-name">Привет, я Данила</h2>
+          <p class="author-role">Создатель StopWave</p>
+        </div>
+      </div>
+
+      <div class="author-stats">
+        <div class="author-stat">
+          <div class="big">7 лет</div>
+          <div class="small">сигареты и электронки</div>
+        </div>
+        <div class="author-stat">
+          <div class="big accent">3 года</div>
+          <div class="small">без никотина</div>
+        </div>
+        <div class="author-stat">
+          <div class="big">100%</div>
+          <div class="small">бесплатно для всех</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="label">Моя история</div>
+      <div class="story-list">
+        <div class="story-step">
+          <div class="story-ico">🔄</div>
+          <div class="story-txt">Я курил <strong>7 лет</strong> — и сигареты, и электронки. Много раз пытался бросить, но каждый раз срывался обратно.</div>
+        </div>
+        <div class="story-step">
+          <div class="story-ico">📚</div>
+          <div class="story-txt">Пересмотрел кучу видео, несколько раз перечитывал книгу <strong>Аллена Карра</strong> и раз 5 пересматривал его фильм — но для меня это не сработало.</div>
+        </div>
+        <div class="story-step">
+          <div class="story-ico">🎯</div>
+          <div class="story-txt">Тогда я стал разбирать опыт людей, которые реально смогли бросить, и отсеял всё лишнее — оставив <strong>только рабочие методы и способы</strong>.</div>
+        </div>
+      </div>
+
+      <div class="quote-box">
+        Сам не курю уже <strong>3 года</strong>. Я создал StopWave, чтобы собрать всё работающее в одном месте и помочь каждому, кто хочет бросить навсегда — без воды и платных стен.
+      </div>
+
+      <div class="row-top">
+        <a class="link-btn" id="adminLink" href="https://t.me/your_admin_username" target="_blank" rel="noopener" style="flex:1;">Написать автору</a>
+        <a class="link-btn" id="supportLinkAbout" href="https://t.me/your_admin_username" target="_blank" rel="noopener" style="flex:1;">💛 Поддержать</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 3: ЗНАКОМСТВО -->
   <section class="screen" id="screenIntro">
     <button type="button" class="back-btn" data-back>← Назад</button>
     <div class="card">
@@ -278,7 +457,7 @@
     </div>
   </section>
 
-  <!-- ЭКРАН 3: ВО ВРЕМЯ ТЯГИ -->
+  <!-- ЭКРАН 4: ВО ВРЕМЯ ТЯГИ -->
   <section class="screen" id="screenCrave">
     <div class="row-top">
       <button type="button" class="back-btn" data-back>← Назад</button>
@@ -296,26 +475,33 @@
       </div>
     </div>
 
-    <!-- ШАГ 1-3: БЫСТРЫЙ ТЕСТИК -->
     <div class="card" id="quizCard">
       <div class="steps">
         <div class="step-pill active" id="pill0"></div>
         <div class="step-pill" id="pill1"></div>
         <div class="step-pill" id="pill2"></div>
+        <div class="step-pill" id="pill3"></div>
       </div>
-      <div class="label" id="stepCounter">Шаг 1 из 3 · Локация и физика</div>
+      <div class="label" id="stepCounter">Шаг 1 из 4 · Локация и физика</div>
       <h2 class="step-title" id="stepQuestion">Где ты сейчас и можно ли подвигаться?</h2>
-      <p class="step-sub" id="stepHint">Тапни один вариант — сразу прокину на следующий.</p>
+      <p class="step-sub" id="stepHint">Выбери вариант — сразу прокину дальше.</p>
       <div class="choices" id="choicesBox"></div>
+
+      <div id="whyBox" style="display:none; flex-direction:column; gap:10px;">
+        <input type="text" class="why-input" id="whyInput" maxlength="160" placeholder="Например: представил кайф от нового картриджа..." />
+        <button type="button" class="main-btn" id="whyNextBtn">Показать разбор и сброс →</button>
+      </div>
     </div>
 
-    <!-- РЕЗУЛЬТАТ ТЕСТИКА + СБРОС 15 СЕК -->
     <div class="card" id="actionCard" style="display:none;">
       <div class="row-top">
-        <div class="label">Протокол под ситуацию</div>
-        <button type="button" class="ghost-btn" id="restartQuizBtn">Изменить вводные</button>
+        <div class="label">Протокол и разбор</div>
+        <button type="button" class="ghost-btn" id="restartQuizBtn">Заново</button>
       </div>
       <div class="summary-tags" id="summaryTags"></div>
+      <div class="user-why" id="userWhyBox" style="display:none;"></div>
+      <div class="breakdown" id="breakdownBox"></div>
+
       <button type="button" class="main-btn" id="hitBtn">ЗАПУСТИТЬ СБРОС 15 СЕК</button>
 
       <div class="reset-box" id="resetBox">
@@ -323,6 +509,26 @@
         <div class="timer" id="timer">15</div>
         <div class="task" id="taskText"></div>
         <button type="button" class="done-btn" id="doneBtn">Отпустило (+1 волна)</button>
+      </div>
+
+      <div class="result-modal" id="resultModal">
+        <div class="label">Волна сбита · Итог</div>
+        <h3 class="result-title" id="resultTitle">Держишься 0 дн.</h3>
+        <div class="stat-pill-row">
+          <div class="stat-mini">
+            <div class="label">Ориентир очистки</div>
+            <div class="val" id="cleanEstimate">~5%</div>
+          </div>
+          <div class="stat-mini">
+            <div class="label">Пик перестройки</div>
+            <div class="val" id="peakWindow">1–3 дня</div>
+          </div>
+        </div>
+        <div class="result-note" id="resultNote"></div>
+        <div class="row-top">
+          <button type="button" class="ghost-btn" id="closeResultBtn" style="flex:1;">Закрыть</button>
+          <a class="link-btn" id="supportLinkResult" href="https://t.me/your_admin_username" target="_blank" rel="noopener" style="flex:1;">💛 Поддержать автора</a>
+        </div>
       </div>
     </div>
 
@@ -333,6 +539,10 @@
   </section>
 
   <script>
+    const ADMIN_URL = "https://t.me/your_admin_username"; // замени на свой юзернейм/ссылку доната
+    document.querySelectorAll("#supportLinkHome, #supportLinkAbout, #supportLinkResult, #adminLink")
+      .forEach(a => { a.href = ADMIN_URL; });
+
     const tg = window.Telegram?.WebApp;
     try { tg?.ready?.(); tg?.expand?.(); } catch (_) {}
 
@@ -347,6 +557,7 @@
 
     const screens = {
       home: document.getElementById("screenHome"),
+      about: document.getElementById("screenAbout"),
       intro: document.getElementById("screenIntro"),
       crave: document.getElementById("screenCrave")
     };
@@ -355,91 +566,109 @@
       if (!screens[name]) return;
       Object.values(screens).forEach(s => s.classList.remove("active"));
       screens[name].classList.add("active");
-      window.scrollTo(0, 0);
+      try { window.scrollTo(0, 0); } catch (_) {}
       haptic("select");
     }
 
     const STEPS = [
       {
         key: "location",
-        counter: "Шаг 1 из 3 · Локация и физика",
+        counter: "Шаг 1 из 4 · Локация и физика",
         question: "Где ты сейчас и можно ли подвигаться?",
         hint: "Сразу отсечём то, что нельзя сделать на месте.",
         options: [
-          { value: "busy", label: "На смене / занят — только незаметно", icon: "🛠️" },
+          { value: "home", label: "Дома / один", icon: "🏠" },
+          { value: "busy", label: "На смене / занят", icon: "🛠️" },
           { value: "move", label: "Можно встать / размяться", icon: "⚡" },
-          { value: "road", label: "В дороге / на улице", icon: "🚶" },
-          { value: "home", label: "Дома / один", icon: "🏠" }
+          { value: "road", label: "В дороге / на улице", icon: "🚶" }
         ]
       },
       {
-        key: "state",
-        counter: "Шаг 2 из 3 · Состояние",
-        question: "Какое состояние сейчас сильнее?",
-        hint: "Выбери то, что реально давит в эту секунду.",
+        key: "mood",
+        counter: "Шаг 2 из 4 · Настроение",
+        question: "Какое у тебя сейчас настроение?",
+        hint: "Честно — без красивых формулировок.",
         options: [
-          { value: "boredom", label: "Скука / пустота", icon: "😐" },
-          { value: "stress", label: "Стресс / злость / тильт", icon: "🔥" },
-          { value: "apathy", label: "Апатия / просадка сил", icon: "🪫" },
-          { value: "after_meal", label: "После еды / кофе", icon: "🍽️" }
+          { value: "fun", label: "Весёлое / предвкушение", icon: "😄" },
+          { value: "sad", label: "Грустное / пустота", icon: "😔" },
+          { value: "tilt", label: "Злость / стресс / тильт", icon: "🔥" },
+          { value: "flat", label: "Ровное / скука", icon: "😐" }
         ]
       },
       {
         key: "context",
-        counter: "Шаг 3 из 3 · Контекст",
-        question: "На фоне чего всплыла тяга?",
-        hint: "Последний клик — и открою протокол.",
+        counter: "Шаг 3 из 4 · Ситуация",
+        question: "Что именно запустило мысль?",
+        hint: "Выбери главный фон.",
         options: [
-          { value: "transition", label: "Переход / смена дела", icon: "🔁" },
-          { value: "others", label: "Увидел у других / запах", icon: "👀" },
-          { value: "social", label: "Люди / разговор рядом", icon: "💬" },
-          { value: "scroll", label: "Просто залип в телефоне", icon: "📱" }
+          { value: "fantasy", label: "Представил кайф / выход с другом", icon: "💭" },
+          { value: "alcohol", label: "Алкоголь / туса / расслабон", icon: "🍻" },
+          { value: "after_meal", label: "После еды / кофе / чая", icon: "🍽️" },
+          { value: "others", label: "Увидел у других / переход", icon: "👀" }
         ]
+      },
+      {
+        key: "why",
+        counter: "Шаг 4 из 4 · Честный вопрос",
+        question: "Почему ты сейчас хочешь покурить?",
+        hint: "Напиши одну короткую строку самому себе — это ломает автопилот.",
+        isInput: true
       }
     ];
 
-    const PROTOCOLS = {
-      busy: {
-        boredom: "Сделай 3 медленных цикла: вдох на 4 сек, пауза 2, выдох на 6. Потом назови про себя 3 предмета вокруг.",
-        stress: "Сожми челюсти и кулаки на 5 сек, затем полностью отпусти плечи вниз и выдохни ртом.",
-        apathy: "Сфокусируй взгляд на самой дальней точке в комнате на 15 сек и выпрями спину.",
-        after_meal: "Сделай глоток холодной воды (или чая) и посчитай от 100 назад с шагом 7."
-      },
-      move: {
-        boredom: "15 быстрых приседаний или 10 отжиманий от пола — сбей статику за 15 секунд.",
-        stress: "Встряхни кисти, сделай 5 резких выдохов с наклоном и пройдись быстрым шагом до угла.",
-        apathy: "Встань, потянись вверх на носках и сделай 3 глубоких вдоха на свежий воздух.",
-        after_meal: "Пройдись 15 секунд без телефона, расправляя грудную клетку."
-      },
-      road: {
-        boredom: "Ускорь шаг на 15 секунд и переключи трек/подкаст на более жёсткий ритм.",
-        stress: "Опусти плечи, дыши только носом с удлинённым выдохом и смотри на горизонт.",
-        apathy: "Сделай 10 широких шагов и найди глазами 3 детали нового цвета.",
-        after_meal: "Холодный глоток воды (если есть) и 15 секунд ровного шага без экрана."
-      },
-      home: {
-        boredom: "Умойся прохладной водой и сразу открой задачу, которую откладывал (хотя бы на 1 минуту).",
-        stress: "Холодная вода на запястья/лицо + 15 секунд тишины без уведомлений.",
-        apathy: "Открой окно на 15 секунд, сделай 10 глубоких вдохов и смени место.",
-        after_meal: "Сразу убери кружку/тарелку и завари чай — разорви связку «еда → пар»."
-      }
+    const BREAKDOWNS = {
+      fantasy: "Желание возникло при представлении: мозг уже прокрутил чужой картридж и «кайф» заранее. Это аванс дофамина — реального смысла ноль, а откат заберёт энергию.",
+      alcohol: "Сработала связка «снятие тормозов → привычный ритуал». Алкоголь усиливает импульс, но сам пар не сделает вечер лучше.",
+      after_meal: "Мозг привык ставить точку после еды затяжкой. Через 10–15 минут фон выровняется сам, если не подкармливать привычку.",
+      others: "Включился зеркальный триггер — чужой жест спутан с твоей потребностью. Это просто фоновый шум."
     };
 
-    const picks = { location: null, state: null, context: null };
+    const EXERCISES = {
+      home: [
+        "Умойся холодной водой, открой окно на 15 сек и назови 3 вещи, которые реально дадут тебе кайф сегодня.",
+        "Сделай 15 быстрых приседаний и задай себе вслух: «Какой смысл я получу от чужого картриджа?».",
+        "Налей стакан холодной воды или чая и выпей медленно, без телефона в руке."
+      ],
+      busy: [
+        "Сожми кулаки на 5 сек, разожми и сделай 3 длинных выдоха через рот.",
+        "Посчитай от 100 назад с шагом 7 и выпрями спину.",
+        "Сфокусируй взгляд на самой дальней точке комнаты на 15 секунд."
+      ],
+      move: [
+        "10 строгих отжиманий или 15 прыжков на месте — сбей статику.",
+        "Встряхни кисти, пройдись быстрым шагом до угла и вернись.",
+        "Сделай глубокий вдох носом и резкий выдох со сбросом плеч."
+      ],
+      road: [
+        "Ускорь шаг на 15 сек и переключи трек на жёсткий ритм.",
+        "Найди глазами 3 детали нового цвета на улице и не останавливайся у курилок.",
+        "Дыши только носом с удлинённым выдохом до конца квартала."
+      ]
+    };
+
+    const picks = { location: null, mood: null, context: null, why: "" };
     let currentStep = 0;
+    let intervalId = null;
+    let exerciseCursor = 0;
 
     const quizCard = document.getElementById("quizCard");
     const actionCard = document.getElementById("actionCard");
     const choicesBox = document.getElementById("choicesBox");
+    const whyBox = document.getElementById("whyBox");
+    const whyInput = document.getElementById("whyInput");
     const summaryTags = document.getElementById("summaryTags");
+    const userWhyBox = document.getElementById("userWhyBox");
+    const breakdownBox = document.getElementById("breakdownBox");
     const resetBox = document.getElementById("resetBox");
+    const resultModal = document.getElementById("resultModal");
     const timerEl = document.getElementById("timer");
     const taskEl = document.getElementById("taskText");
 
-    function getProtocolText() {
-      const loc = picks.location || "busy";
-      const st = picks.state || "boredom";
-      return PROTOCOLS[loc]?.[st] || "Встань, сделай 5 глубоких вдохов с длинным выдохом и выпей воды.";
+    function nextExerciseText() {
+      const pool = EXERCISES[picks.location] || EXERCISES.home;
+      const text = pool[exerciseCursor % pool.length];
+      exerciseCursor += 1;
+      return text;
     }
 
     function renderStep() {
@@ -448,50 +677,81 @@
       document.getElementById("stepQuestion").textContent = step.question;
       document.getElementById("stepHint").textContent = step.hint;
 
-      [0, 1, 2].forEach((i) => {
+      [0, 1, 2, 3].forEach((i) => {
         const pill = document.getElementById(`pill${i}`);
         pill.className = "step-pill";
         if (i < currentStep) pill.classList.add("done");
         if (i === currentStep) pill.classList.add("active");
       });
 
-      choicesBox.innerHTML = step.options.map((opt) => `
-        <button type="button" class="choice-btn" data-step-key="${step.key}" data-val="${opt.value}" data-label="${opt.icon} ${opt.label}">
-          <span>${opt.icon} ${opt.label}</span>
-          <span>→</span>
-        </button>
-      `).join("");
+      if (step.isInput) {
+        choicesBox.style.display = "none";
+        whyBox.style.display = "flex";
+        whyInput.value = picks.why || "";
+      } else {
+        whyBox.style.display = "none";
+        choicesBox.style.display = "flex";
+        choicesBox.innerHTML = step.options.map((opt) => `
+          <button type="button" class="choice-btn" data-step-key="${step.key}" data-val="${opt.value}">
+            <span>${opt.icon} ${opt.label}</span>
+            <span>→</span>
+          </button>
+        `).join("");
+      }
     }
 
     function showProtocol() {
       const locLabel = STEPS[0].options.find(o => o.value === picks.location)?.label || "Быстрый режим";
-      const stLabel = STEPS[1].options.find(o => o.value === picks.state)?.label || "Любое состояние";
+      const moodLabel = STEPS[1].options.find(o => o.value === picks.mood)?.label || "Любое настроение";
       const ctxLabel = STEPS[2].options.find(o => o.value === picks.context)?.label || "Без контекста";
 
-      summaryTags.innerHTML = [locLabel, stLabel, ctxLabel]
+      summaryTags.innerHTML = [locLabel, moodLabel, ctxLabel]
         .map(t => `<span class="tag">${t}</span>`)
         .join("");
 
+      if (picks.why && picks.why.trim()) {
+        userWhyBox.style.display = "block";
+        userWhyBox.textContent = `Твой ответ: «${picks.why.trim()}»`;
+      } else {
+        userWhyBox.style.display = "none";
+      }
+
+      breakdownBox.textContent = BREAKDOWNS[picks.context] || BREAKDOWNS.fantasy;
+      taskEl.textContent = nextExerciseText();
+      resultModal.classList.remove("show");
+
       quizCard.style.display = "none";
       actionCard.style.display = "flex";
-      taskEl.textContent = getProtocolText();
     }
 
     function resetQuiz() {
       clearInterval(intervalId);
       resetBox.classList.remove("show");
+      resultModal.classList.remove("show");
       currentStep = 0;
       picks.location = null;
-      picks.state = null;
+      picks.mood = null;
       picks.context = null;
+      picks.why = "";
       actionCard.style.display = "none";
       quizCard.style.display = "flex";
       renderStep();
     }
 
-    const KEY = "comma_state_v1";
-    const state = JSON.parse(localStorage.getItem(KEY) || '{"waves":0,"triggers":{},"logs":[]}');
-    let intervalId = null;
+    const KEY = "comma_state_v3";
+    let state = { waves: 0, triggers: {}, logs: [], startTs: Date.now() };
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        state = {
+          waves: Number(parsed.waves) || 0,
+          triggers: parsed.triggers && typeof parsed.triggers === "object" ? parsed.triggers : {},
+          logs: Array.isArray(parsed.logs) ? parsed.logs : [],
+          startTs: Number(parsed.startTs) || Date.now()
+        };
+      }
+    } catch (_) {}
 
     const wavesEl = document.getElementById("wavesCount");
     const topTriggerEl = document.getElementById("topTrigger");
@@ -504,14 +764,30 @@
       logEl.innerHTML = state.logs.length
         ? state.logs.slice(0, 5).map(item => `• ${item}`).join("<br>")
         : "Пока пусто. Пройди быстрый выбор или нажми «Сразу 15 сек».";
-      localStorage.setItem(KEY, JSON.stringify(state));
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {}
+    }
+
+    function showResultModal() {
+      const elapsedDays = Math.max(0, Math.floor((Date.now() - state.startTs) / 86400000));
+      const estPercent = Math.min(95, Math.max(5, elapsedDays * 4 + state.waves * 2));
+      const peakWindow = elapsedDays < 3 ? "1–3 дня" : elapsedDays < 14 ? "3–14 дней" : "триггеры";
+      const note = elapsedDays < 3
+        ? "Самый резкий этап обычно в первые 72 часа. Ты уже выдержал ещё одну волну — не обнуляй себя."
+        : "Физический пик позади, дальше главное — не попадаться на чужие сценарии и «один раз за компанию».";
+
+      document.getElementById("resultTitle").textContent = `Держишься ${elapsedDays} дн.`;
+      document.getElementById("cleanEstimate").textContent = `~${estPercent}% (ориентир)`;
+      document.getElementById("peakWindow").textContent = peakWindow;
+      document.getElementById("resultNote").textContent = note;
+      resultModal.classList.add("show");
     }
 
     function startTimer() {
       clearInterval(intervalId);
+      resultModal.classList.remove("show");
       let sec = 15;
       timerEl.textContent = sec;
-      taskEl.textContent = getProtocolText();
+      taskEl.textContent = nextExerciseText();
       resetBox.classList.add("show");
       haptic("impact", "medium");
 
@@ -522,62 +798,56 @@
       }, 1000);
     }
 
-    let lastTapTs = 0;
-    document.addEventListener("click", (e) => {
-      const target = e.target;
-      if (!target) return;
+    function onTap(el, handler) {
+      if (!el) return;
+      el.addEventListener("click", handler);
+    }
 
-      const choice = target.closest(".choice-btn");
-      if (choice) {
-        const now = Date.now();
-        if (now - lastTapTs < 180) return;
-        lastTapTs = now;
+    onTap(document.getElementById("goIntro"), () => showScreen("intro"));
+    onTap(document.getElementById("goAbout"), () => showScreen("about"));
+    onTap(document.getElementById("goCrave"), () => { resetQuiz(); showScreen("crave"); });
+    onTap(document.getElementById("introToCrave"), () => { resetQuiz(); showScreen("crave"); });
+    document.querySelectorAll("[data-back]").forEach(btn => onTap(btn, () => showScreen("home")));
 
-        const key = choice.dataset.stepKey;
-        picks[key] = choice.dataset.val;
-        haptic("select");
+    onTap(document.getElementById("restartQuizBtn"), () => { resetQuiz(); haptic("select"); });
+    onTap(document.getElementById("whyNextBtn"), () => {
+      picks.why = whyInput.value || "";
+      haptic("select");
+      showProtocol();
+    });
+    onTap(document.getElementById("skipQuizBtn"), () => {
+      picks.location = "home";
+      picks.mood = "flat";
+      picks.context = "fantasy";
+      picks.why = "";
+      showProtocol();
+      startTimer();
+    });
+    onTap(document.getElementById("hitBtn"), startTimer);
+    onTap(document.getElementById("closeResultBtn"), () => resultModal.classList.remove("show"));
 
-        if (currentStep < STEPS.length - 1) {
-          currentStep += 1;
-          renderStep();
-        } else {
-          showProtocol();
-        }
-        return;
-      }
+    onTap(document.getElementById("doneBtn"), () => {
+      clearInterval(intervalId);
+      resetBox.classList.remove("show");
+      const ctxLabel = STEPS[2].options.find(o => o.value === picks.context)?.label || "Представил кайф";
+      state.waves += 1;
+      state.triggers[ctxLabel] = (state.triggers[ctxLabel] || 0) + 1;
+      const time = new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+      const whySuffix = picks.why.trim() ? ` — «${picks.why.trim()}»` : "";
+      state.logs.unshift(`${time} · ${ctxLabel}${whySuffix}`);
+      haptic("notify", "success");
+      renderStats();
+      showResultModal();
+    });
 
-      if (target.closest("#goIntro")) return showScreen("intro");
-      if (target.closest("#goCrave")) { resetQuiz(); return showScreen("crave"); }
-      if (target.closest("#introToCrave")) { resetQuiz(); return showScreen("crave"); }
-      if (target.closest("[data-back]")) return showScreen("home");
-      if (target.closest("#restartQuizBtn")) { resetQuiz(); haptic("select"); return; }
-
-      if (target.closest("#skipQuizBtn")) {
-        picks.location = "busy";
-        picks.state = "boredom";
-        picks.context = "transition";
-        showProtocol();
-        startTimer();
-        return;
-      }
-
-      if (target.closest("#hitBtn")) {
-        startTimer();
-        return;
-      }
-
-      if (target.closest("#doneBtn")) {
-        clearInterval(intervalId);
-        resetBox.classList.remove("show");
-        const triggerLabel = STEPS[1].options.find(o => o.value === picks.state)?.label || "Быстрый сброс";
-        state.waves += 1;
-        state.triggers[triggerLabel] = (state.triggers[triggerLabel] || 0) + 1;
-        const time = new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
-        state.logs.unshift(`${time} — ${triggerLabel}`);
-        haptic("notify", "success");
-        renderStats();
-      }
-    }, true);
+    choicesBox.addEventListener("click", (e) => {
+      const choice = e.target.closest(".choice-btn");
+      if (!choice) return;
+      picks[choice.dataset.stepKey] = choice.dataset.val;
+      haptic("select");
+      currentStep += 1;
+      renderStep();
+    });
 
     renderStep();
     renderStats();
