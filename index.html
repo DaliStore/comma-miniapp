@@ -74,7 +74,6 @@
     .ghost-btn { color: var(--muted); }
     .back-btn:active, .ghost-btn:active, a.link-btn:active { transform: scale(.97); }
 
-    /* Экран 1: Главная */
     .hero { margin-top: 12px; margin-bottom: 4px; }
     .hero-badge {
       display: inline-block;
@@ -131,12 +130,7 @@
     }
     .home-footer { text-align: center; font-size: 13px; color: var(--muted); }
 
-    /* Экран «Об авторе» */
-    .author-header {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .author-header { display: flex; align-items: center; gap: 14px; }
     .author-avatar {
       width: 54px;
       height: 54px;
@@ -154,11 +148,7 @@
     .author-name { margin: 0; font-size: 22px; font-weight: 800; }
     .author-role { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
 
-    .author-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
+    .author-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .author-stat {
       background: rgba(255,255,255,.03);
       border: 1px solid var(--border);
@@ -166,24 +156,11 @@
       padding: 12px 10px;
       text-align: center;
     }
-    .author-stat .big {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--text);
-    }
+    .author-stat .big { font-size: 17px; font-weight: 800; color: var(--text); }
     .author-stat .big.accent { color: #8fb0ff; }
-    .author-stat .small {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 3px;
-      line-height: 1.25;
-    }
+    .author-stat .small { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.25; }
 
-    .story-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .story-list { display: flex; flex-direction: column; gap: 10px; }
     .story-step {
       display: flex;
       gap: 12px;
@@ -336,7 +313,6 @@
 </head>
 <body>
 
-  <!-- ЭКРАН 1: ГЛАВНАЯ -->
   <section class="screen active" id="screenHome">
     <div class="hero">
       <div class="hero-badge">StopWave · Твой контроль</div>
@@ -375,13 +351,12 @@
     <div class="home-actions">
       <div class="row-top">
         <button type="button" class="ghost-btn" id="goAbout" style="flex:1;">👤 Об авторе</button>
-        <a class="link-btn" id="supportLinkHome" href="https://t.me/your_admin_username" target="_blank" rel="noopener" style="flex:1;">💛 Поддержать</a>
+        <a class="link-btn" id="supportLinkHome" href="https://t.me/Skarr_wer" target="_blank" rel="noopener" style="flex:1;">💛 Поддержать</a>
       </div>
       <div class="home-footer">🌊 Выигрывай одну волну за раз · StopWave</div>
     </div>
   </section>
 
-  <!-- ЭКРАН 2: ОБ АВТОРЕ -->
   <section class="screen" id="screenAbout">
     <button type="button" class="back-btn" data-back>← Назад</button>
 
@@ -390,7 +365,7 @@
         <div class="author-avatar">Д</div>
         <div>
           <h2 class="author-name">Привет, я Данила</h2>
-          <p class="author-role">Создатель StopWave</p>
+          <p class="author-role">@Skarr_wer · Создатель StopWave</p>
         </div>
       </div>
 
@@ -432,13 +407,12 @@
       </div>
 
       <div class="row-top">
-        <a class="link-btn" id="adminLink" href="https://t.me/your_admin_username" target="_blank" rel="noopener" style="flex:1;">Написать автору</a>
-        <a class="link-btn" id="supportLinkAbout" href="https://t.me/your_admin_username" target="_blank" rel="noopener" style="flex:1;">💛 Поддержать</a>
+        <a class="link-btn" id="adminLink" href="https://t.me/Skarr_wer" target="_blank" rel="noopener" style="flex:1;">Написать @Skarr_wer</a>
+        <a class="link-btn" id="supportLinkAbout" href="https://t.me/Skarr_wer" target="_blank" rel="noopener" style="flex:1;">💛 Поддержать</a>
       </div>
     </div>
   </section>
 
-  <!-- ЭКРАН 3: ЗНАКОМСТВО -->
   <section class="screen" id="screenIntro">
     <button type="button" class="back-btn" data-back>← Назад</button>
     <div class="card">
@@ -457,7 +431,6 @@
     </div>
   </section>
 
-  <!-- ЭКРАН 4: ВО ВРЕМЯ ТЯГИ -->
   <section class="screen" id="screenCrave">
     <div class="row-top">
       <button type="button" class="back-btn" data-back>← Назад</button>
@@ -527,7 +500,7 @@
         <div class="result-note" id="resultNote"></div>
         <div class="row-top">
           <button type="button" class="ghost-btn" id="closeResultBtn" style="flex:1;">Закрыть</button>
-          <a class="link-btn" id="supportLinkResult" href="https://t.me/your_admin_username" target="_blank" rel="noopener" style="flex:1;">💛 Поддержать автора</a>
+          <a class="link-btn" id="supportLinkResult" href="https://t.me/Skarr_wer" target="_blank" rel="noopener" style="flex:1;">💛 Поддержать автора</a>
         </div>
       </div>
     </div>
@@ -539,7 +512,7 @@
   </section>
 
   <script>
-    const ADMIN_URL = "https://t.me/your_admin_username"; // замени на свой юзернейм/ссылку доната
+    const ADMIN_URL = "https://t.me/Skarr_wer";
     document.querySelectorAll("#supportLinkHome, #supportLinkAbout, #supportLinkResult, #adminLink")
       .forEach(a => { a.href = ADMIN_URL; });
 
