@@ -1,6 +1,9 @@
   <script>
     const tg = window.Telegram?.WebApp;
-    try { tg?.ready?.(); tg?.expand?.(); } catch (_) {}
+    try {
+      tg?.ready?.();
+      tg?.expand?.();
+    } catch (_) {}
 
     function haptic(type, style) {
       try {
@@ -21,174 +24,74 @@
       if (!screens[name]) return;
       Object.values(screens).forEach(s => s.classList.remove("active"));
       screens[name].classList.add("active");
-      try { window.scrollTo(0, 0); } catch (_) {}
+      window.scrollTo(0, 0);
       haptic("select");
     }
 
-    const STEPS = [
-      {
-        key: "location",
-        counter: "Шаг 1 из 3 · Локация и физика",
-        question: "Где ты сейчас и можно ли подвигаться?",
-        hint: "Сразу отсечём то, что нельзя сделать на месте.",
-        options: [
-          { value: "busy", label: "На смене / занят — только незаметно", icon: "🛠️" },
-          { value: "move", label: "Можно встать / размяться", icon: "⚡" },
-          { value: "road", label: "В дороге / на улице", icon: "🚶" },
-          { value: "home", label: "Дома / один", icon: "🏠" }
-        ]
-      },
-      {
-        key: "state",
-        counter: "Шаг 2 из 3 · Состояние",
-        question: "Какое состояние сейчас сильнее?",
-        hint: "Выбери то, что реально давит в эту секунду.",
-        options: [
-          { value: "boredom", label: "Скука / пустота", icon: "😐" },
-          { value: "stress", label: "Стресс / злость / тильт", icon: "🔥" },
-          { value: "apathy", label: "Апатия / просадка сил", icon: "🪫" },
-          { value: "after_meal", label: "После еды / кофе", icon: "🍽️" }
-        ]
-      },
-      {
-        key: "context",
-        counter: "Шаг 3 из 3 · Контекст",
-        question: "На фоне чего всплыла тяга?",
-        hint: "Последний клик — и открою протокол.",
-        options: [
-          { value: "transition", label: "Переход / смена дела", icon: "🔁" },
-          { value: "others", label: "Увидел у других / запах", icon: "👀" },
-          { value: "social", label: "Люди / разговор рядом", icon: "💬" },
-          { value: "scroll", label: "Просто залип в телефоне", icon: "📱" }
-        ]
-      }
+    let lastTapTs = 0;
+    function handleAction(target) {
+      if (!target) return;
+      const now = Date.now();
+      if (now - lastTapTs < 250) return;
+      lastTapTs = now;
+
+      if (target.closest("#goIntro")) return showScreen("intro");
+      if (target.closest("#goCrave")) return showScreen("crave");
+      if (target.closest("#introToCrave")) return showScreen("crave");
+      if (target.closest("[data-back]")) return showScreen("home");
+    }
+
+    document.addEventListener("click", (e) => handleAction(e.target), true);
+    document.addEventListener("touchend", (e) => {
+      const btn = e.target.closest("#goIntro, #goCrave, #introToCrave, [data-back]");
+      if (!btn) return;
+      e.preventDefault();
+      handleAction(btn);
+    }, { passive: false });
+
+    const TASKS = [
+      "Встань, сделай 10 глубоких вдохов с длинным выдохом и смени позу.",
+      "Выпей стакан холодной воды или глоток чая и посмотри вдаль на 15 секунд.",
+      "Сделай 15 быстрых приседаний или упор лёжа, чтобы сбить статику.",
+      "Сожми кулаки на 5 секунд, разожми и посчитай от 100 назад с шагом 7."
     ];
 
-    const PROTOCOLS = {
-      busy: {
-        boredom: "Сделай 3 медленных цикла: вдох на 4 сек, пауза 2, выдох на 6. Потом назови про себя 3 предмета вокруг.",
-        stress: "Сожми челюсти и кулаки на 5 сек, затем полностью отпусти плечи вниз и выдохни ртом.",
-        apathy: "Сфокусируй взгляд на самой дальней точке в комнате на 15 сек и выпрями спину.",
-        after_meal: "Сделай глоток холодной воды (или чая) и посчитай от 100 назад с шагом 7."
-      },
-      move: {
-        boredom: "15 быстрых приседаний или 10 отжиманий от пола — сбей статику за 15 секунд.",
-        stress: "Встряхни кисти, сделай 5 резких выдохов с наклоном и пройдись быстрым шагом до угла.",
-        apathy: "Встань, потянись вверх на носках и сделай 3 глубоких вдоха на свежий воздух.",
-        after_meal: "Пройдись 15 секунд без телефона, расправляя грудную клетку."
-      },
-      road: {
-        boredom: "Ускорь шаг на 15 секунд и переключи трек/подкаст на более жёсткий ритм.",
-        stress: "Опусти плечи, дыши только носом с удлинённым выдохом и смотри на горизонт.",
-        apathy: "Сделай 10 широких шагов и найди глазами 3 детали нового цвета.",
-        after_meal: "Холодный глоток воды (если есть) и 15 секунд ровного шага без экрана."
-      },
-      home: {
-        boredom: "Умойся прохладной водой и сразу открой задачу, которую откладывал (хотя бы на 1 минуту).",
-        stress: "Холодная вода на запястья/лицо + 15 секунд тишины без уведомлений.",
-        apathy: "Открой окно на 15 секунд, сделай 10 глубоких вдохов и смени место.",
-        after_meal: "Сразу убери кружку/тарелку и завари чай — разорви связку «еда → пар»."
-      }
-    };
-
-    const picks = { location: null, state: null, context: null };
-    let currentStep = 0;
-    let intervalId = null;
-
-    const quizCard = document.getElementById("quizCard");
-    const actionCard = document.getElementById("actionCard");
-    const choicesBox = document.getElementById("choicesBox");
-    const summaryTags = document.getElementById("summaryTags");
-    const resetBox = document.getElementById("resetBox");
-    const timerEl = document.getElementById("timer");
-    const taskEl = document.getElementById("taskText");
-
-    function getProtocolText() {
-      const loc = picks.location || "busy";
-      const st = picks.state || "boredom";
-      return PROTOCOLS[loc]?.[st] || "Встань, сделай 5 глубоких вдохов с длинным выдохом и выпей воды.";
-    }
-
-    function renderStep() {
-      const step = STEPS[currentStep];
-      document.getElementById("stepCounter").textContent = step.counter;
-      document.getElementById("stepQuestion").textContent = step.question;
-      document.getElementById("stepHint").textContent = step.hint;
-
-      [0, 1, 2].forEach((i) => {
-        const pill = document.getElementById(`pill${i}`);
-        pill.className = "step-pill";
-        if (i < currentStep) pill.classList.add("done");
-        if (i === currentStep) pill.classList.add("active");
-      });
-
-      choicesBox.innerHTML = step.options.map((opt) => `
-        <button type="button" class="choice-btn" data-step-key="${step.key}" data-val="${opt.value}">
-          <span>${opt.icon} ${opt.label}</span>
-          <span>→</span>
-        </button>
-      `).join("");
-    }
-
-    function showProtocol() {
-      const locLabel = STEPS[0].options.find(o => o.value === picks.location)?.label || "Быстрый режим";
-      const stLabel = STEPS[1].options.find(o => o.value === picks.state)?.label || "Любое состояние";
-      const ctxLabel = STEPS[2].options.find(o => o.value === picks.context)?.label || "Без контекста";
-
-      summaryTags.innerHTML = [locLabel, stLabel, ctxLabel]
-        .map(t => `<span class="tag">${t}</span>`)
-        .join("");
-
-      quizCard.style.display = "none";
-      actionCard.style.display = "flex";
-      taskEl.textContent = getProtocolText();
-    }
-
-    function resetQuiz() {
-      clearInterval(intervalId);
-      resetBox.classList.remove("show");
-      currentStep = 0;
-      picks.location = null;
-      picks.state = null;
-      picks.context = null;
-      actionCard.style.display = "none";
-      quizCard.style.display = "flex";
-      renderStep();
-    }
-
     const KEY = "comma_state_v1";
-    let state = { waves: 0, triggers: {}, logs: [] };
-    try {
-      const raw = localStorage.getItem(KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        state = {
-          waves: Number(parsed.waves) || 0,
-          triggers: parsed.triggers && typeof parsed.triggers === "object" ? parsed.triggers : {},
-          logs: Array.isArray(parsed.logs) ? parsed.logs : []
-        };
-      }
-    } catch (_) {}
+    const state = JSON.parse(localStorage.getItem(KEY) || '{"waves":0,"triggers":{},"logs":[]}');
+    let selectedTrigger = "Смена / переход";
+    let intervalId = null;
 
     const wavesEl = document.getElementById("wavesCount");
     const topTriggerEl = document.getElementById("topTrigger");
     const logEl = document.getElementById("logText");
+    const resetBox = document.getElementById("resetBox");
+    const timerEl = document.getElementById("timer");
+    const taskEl = document.getElementById("taskText");
 
-    function renderStats() {
+    function render() {
       wavesEl.textContent = state.waves;
       const entries = Object.entries(state.triggers).sort((a,b) => b[1] - a[1]);
       topTriggerEl.textContent = entries.length ? `${entries[0][0]} (${entries[0][1]})` : "—";
       logEl.innerHTML = state.logs.length
         ? state.logs.slice(0, 5).map(item => `• ${item}`).join("<br>")
-        : "Пока пусто. Пройди быстрый выбор или нажми «Сразу 15 сек».";
-      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {}
+        : "Пока пусто. Нажми «Накрыло», когда появится тяга.";
+      localStorage.setItem(KEY, JSON.stringify(state));
     }
 
-    function startTimer() {
+    document.getElementById("triggers")?.addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      selectedTrigger = btn.dataset.t;
+      haptic("select");
+    });
+
+    document.getElementById("hitBtn")?.addEventListener("click", () => {
       clearInterval(intervalId);
       let sec = 15;
       timerEl.textContent = sec;
-      taskEl.textContent = getProtocolText();
+      taskEl.textContent = TASKS[Math.floor(Math.random() * TASKS.length)];
       resetBox.classList.add("show");
       haptic("impact", "medium");
 
@@ -197,63 +100,18 @@
         timerEl.textContent = Math.max(0, sec);
         if (sec <= 0) clearInterval(intervalId);
       }, 1000);
-    }
-
-    function bindTap(el, fn) {
-      if (!el) return;
-      let locked = 0;
-      const run = (e) => {
-        const now = Date.now();
-        if (now - locked < 250) return;
-        locked = now;
-        e.preventDefault?.();
-        fn();
-      };
-      el.addEventListener("click", run);
-      el.addEventListener("pointerup", (e) => {
-        if (e.pointerType === "touch") run(e);
-      });
-    }
-
-    bindTap(document.getElementById("goIntro"), () => showScreen("intro"));
-    bindTap(document.getElementById("goCrave"), () => { resetQuiz(); showScreen("crave"); });
-    bindTap(document.getElementById("introToCrave"), () => { resetQuiz(); showScreen("crave"); });
-    document.querySelectorAll("[data-back]").forEach(btn => bindTap(btn, () => showScreen("home")));
-
-    bindTap(document.getElementById("restartQuizBtn"), () => { resetQuiz(); haptic("select"); });
-    bindTap(document.getElementById("skipQuizBtn"), () => {
-      picks.location = "busy";
-      picks.state = "boredom";
-      picks.context = "transition";
-      showProtocol();
-      startTimer();
     });
-    bindTap(document.getElementById("hitBtn"), startTimer);
-    bindTap(document.getElementById("doneBtn"), () => {
+
+    document.getElementById("doneBtn")?.addEventListener("click", () => {
       clearInterval(intervalId);
       resetBox.classList.remove("show");
-      const triggerLabel = STEPS[1].options.find(o => o.value === picks.state)?.label || "Быстрый сброс";
       state.waves += 1;
-      state.triggers[triggerLabel] = (state.triggers[triggerLabel] || 0) + 1;
+      state.triggers[selectedTrigger] = (state.triggers[selectedTrigger] || 0) + 1;
       const time = new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
-      state.logs.unshift(`${time} — ${triggerLabel}`);
+      state.logs.unshift(`${time} — ${selectedTrigger}`);
       haptic("notify", "success");
-      renderStats();
+      render();
     });
 
-    choicesBox?.addEventListener("click", (e) => {
-      const choice = e.target.closest(".choice-btn");
-      if (!choice) return;
-      picks[choice.dataset.stepKey] = choice.dataset.val;
-      haptic("select");
-      if (currentStep < STEPS.length - 1) {
-        currentStep += 1;
-        renderStep();
-      } else {
-        showProtocol();
-      }
-    });
-
-    renderStep();
-    renderStats();
+    render();
   </script>
