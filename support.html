@@ -105,7 +105,7 @@
   <div class="card">
     <div class="label">StopWave · Добровольная поддержка</div>
     <h1>Поддержать проект</h1>
-    <p>Базовый протокол остаётся бесплатным. Если хочешь отблагодарить за инструмент — выбери сумму и переведи через СБП в Сбер.</p>
+    <p>Базовый протокол остаётся бесплатным. Выбери сумму и переведи через СБП в Сбер.</p>
   </div>
 
   <div class="card">
@@ -136,14 +136,27 @@
 
   <div class="card">
     <div class="label">Запасной вариант</div>
-    <a class="btn ghost" href="https://t.me/Skarr_wer" target="_blank" rel="noopener">Написать @Skarr_wer в Telegram</a>
-    <a class="btn ghost" href="./index.html">← Вернуться в StopWave</a>
+    <a class="btn ghost" id="tgDmLink" href="https://t.me/Skarr_wer">Написать @Skarr_wer в Telegram</a>
+    <a class="btn ghost" id="backIndexLink" href="./index.html">← Вернуться в StopWave</a>
   </div>
 
   <script>
     const SBP_PHONE = "89200230039";
     const tg = window.Telegram?.WebApp;
     try { tg?.ready?.(); tg?.expand?.(); } catch (_) {}
+
+    const backLink = document.getElementById("backIndexLink");
+    if (backLink) {
+      backLink.href = new URL("./index.html", window.location.href).href;
+    }
+
+    const tgDmLink = document.getElementById("tgDmLink");
+    if (tgDmLink && tg?.openTelegramLink) {
+      tgDmLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        tg.openTelegramLink("https://t.me/Skarr_wer");
+      });
+    }
 
     const phoneView = document.getElementById("phoneView");
     const amtInput = document.getElementById("amtInput");
