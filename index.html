@@ -178,6 +178,28 @@
     .intro-text { margin: 0; font-size: 15px; line-height: 1.5; color: #d7dae0; }
     .quote-box { border-left: 3px solid #8fb0ff; padding: 6px 0 6px 12px; font-size: 14px; color: var(--text); line-height: 1.48; }
 
+    .intro-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .intro-list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: rgba(255,255,255,.025);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 14px;
+      padding: 11px 12px;
+      font-size: 14px;
+      line-height: 1.45;
+      color: #d7dae0;
+    }
+    .intro-list strong { color: var(--text); }
+
     .stat-pill-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .stat-mini {
       background: rgba(255,255,255,.03);
@@ -457,32 +479,41 @@
     <button type="button" class="back-btn" data-back>← Назад</button>
 
     <div class="card">
-      <div class="label">Что мы думаем, что даёт никотин</div>
-      <h2 class="intro-title">Кажется, что он даёт покой, фокус и паузу</h2>
-      <p class="intro-text">
-        В голове это выглядит как честный обмен: затяжка снимет тильт, соберёт внимание, уберёт скуку или красиво закроет момент после еды и разговора.
-      </p>
+      <div class="label">1. Что мы думаем, что даёт никотин</div>
+      <h2 class="intro-title">Кажется, что он закрывает почти всё</h2>
+      <ul class="intro-list">
+        <li><span>😌</span><span><strong>Успокаивает и снимает стресс</strong> — будто гасит тильт после тяжёлого разговора.</span></li>
+        <li><span>🎯</span><span><strong>Собирает фокус</strong> — кажется, что без затяжки не зайти в задачу.</span></li>
+        <li><span>⚡</span><span><strong>Даёт энергию и бодрость</strong> — «включает» утром или при просадке.</span></li>
+        <li><span>🛋️</span><span><strong>Убирает скуку и пустоту</strong> — заполняет паузу, когда нечем занять руки.</span></li>
+        <li><span>🍽️</span><span><strong>Ставит точку после еды или кофе</strong> — привычный ритуал «завершения».</span></li>
+        <li><span>🍻</span><span><strong>Помогает в компании</strong> — держит ритм на прогулке или отдыхе.</span></li>
+        <li><span>🌙</span><span><strong>Переключает голову</strong> — создаёт иллюзию мини-отпуска посреди дня.</span></li>
+      </ul>
     </div>
 
     <div class="card">
-      <div class="label">Что происходит на самом деле</div>
-      <div class="story-list">
-        <div class="story-step">
-          <div class="story-ico">🎭</div>
-          <div class="story-txt">Никотин не создаёт энергию — он сам формирует зуд отмены, а затем лишь на пару минут приглушает его.</div>
-        </div>
-        <div class="story-step">
-          <div class="story-ico">📉</div>
-          <div class="story-txt">Ты не поднимаешься выше нормы: затяжка просто возвращает тебя в исходный ноль, оставляя откат и пустоту.</div>
-        </div>
-      </div>
+      <div class="label">2. Что реально делает никотин в этих случаях</div>
+      <h2 class="intro-title">Не даёт плюс — только глушит свой минус</h2>
+      <ul class="intro-list">
+        <li><span>🔁</span><span><strong>Сначала создаёт зуд отмены</strong> — мозг начинает требовать дозу уже через пару десятков минут.</span></li>
+        <li><span>📉</span><span><strong>Возвращает в ноль, а не в ресурс</strong> — затяжка лишь снимает напряжение, которое сама же и вызвала.</span></li>
+        <li><span>🪫</span><span><strong>Крадёт базовую энергию</strong> — после короткого «ровно» приходит откат, апатия и раздражение.</span></li>
+        <li><span>🎭</span><span><strong>Подменяет отдых</strong> — ты не восстанавливаешься, а просто ставишь паузу на счётчик.</span></li>
+        <li><span>⛓️</span><span><strong>Закрепляет триггеры</strong> — еда, дорога и отдых привязываются к паре, и без неё всё кажется пресным.</span></li>
+      </ul>
     </div>
 
     <div class="card">
-      <div class="label">Как я хочу помочь в StopWave</div>
-      <div class="quote-box">
-        Волна тяги идёт не вечно — её пик проседает за пару минут. Пока ты проходишь 4 шага теста под свои варианты, внимание смещается и волна уже начинает спадать. Дальше — упражнения и сброс за 15 секунд, чтобы дожать её до конца.
-      </div>
+      <div class="label">3. Как я хочу помочь в StopWave</div>
+      <h2 class="intro-title">Сбиваем волну по шагам, а не силой воли</h2>
+      <ul class="intro-list">
+        <li><span>🌊</span><span><strong>Показываем, что волна конечна</strong> — пик тяги не держится вечно, его можно переждать.</span></li>
+        <li><span>🧭</span><span><strong>Гасим волну уже в тесте</strong> — 4 коротких шага под твою локацию и настроение смещают фокус и просаживают пик.</span></li>
+        <li><span>🧠</span><span><strong>Снимаем иллюзию в моменте</strong> — короткий разбор ломает автопилот «дай ещё одну тягу».</span></li>
+        <li><span>⏱️</span><span><strong>Добиваем за 15 секунд</strong> — точечные упражнения под место и состояние доводят волну до конца.</span></li>
+        <li><span>📊</span><span><strong>Фиксируем победы</strong> — счётчик волн и триггеров показывает, что ты управляешь процессом.</span></li>
+      </ul>
       <button type="button" class="main-btn" id="introToCrave">Понял, открыть режим тяги ⚡</button>
     </div>
   </section>
