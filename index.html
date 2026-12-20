@@ -203,6 +203,27 @@
     .step-pill.done { background: #8fb0ff; }
     .step-pill.active { background: var(--text); }
 
+    .wave-bar-wrap { display: flex; flex-direction: column; gap: 6px; }
+    .wave-bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .wave-bar-track {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.1);
+      overflow: hidden;
+    }
+    .wave-bar-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff8b8b, #8fb0ff);
+      transition: width .35s ease;
+    }
+
     .step-title { margin: 2px 0 0; font-size: 20px; font-weight: 800; }
     .step-sub { margin: 0; font-size: 13px; color: var(--muted); }
 
@@ -344,11 +365,11 @@
         <span class="mode-emoji">👀</span>
         <div>
           <div class="mode-title">Я просто зашёл глянуть</div>
-          <div class="mode-sub">Узнай, как никотин крадёт твою энергию, почему наступает апатия и как вернуть контроль без драмы.</div>
+          <div class="mode-sub">Что мы думаем, что даёт никотин, что происходит на самом деле и как гасится волна тяги.</div>
         </div>
       </div>
       <div class="mode-foot">
-        <span>Займёт 1 минуту · Мини-совет внутри</span>
+        <span>Займёт 1 минуту · Разбор иллюзии</span>
         <span>→</span>
       </div>
     </button>
@@ -358,7 +379,7 @@
         <span class="mode-emoji">⚡</span>
         <div>
           <div class="mode-title">Накрыло / Тянет покурить</div>
-          <div class="mode-sub">4 коротких шага + разбор + сброс за 15 секунд. За 2–3 минуты пик тяги обычно спадает.</div>
+          <div class="mode-sub">4 шага под твой контекст — волна спадает уже по ходу теста, а 15-секундный сброс добивает её.</div>
         </div>
       </div>
       <div class="mode-foot">
@@ -434,17 +455,33 @@
 
   <section class="screen" id="screenIntro">
     <button type="button" class="back-btn" data-back>← Назад</button>
+
     <div class="card">
-      <div class="label">Почему вообще стоит бросать</div>
-      <h2 class="intro-title">Ты не отдыхаешь — ты просто глушишь паузу</h2>
+      <div class="label">Что мы думаем, что даёт никотин</div>
+      <h2 class="intro-title">Кажется, что он даёт покой, фокус и паузу</h2>
       <p class="intro-text">
-        Если замечаешь апатию, просадку энергии и ощущение, что без никотина день будто не двигается — это не характер сломался. Мозг просто привык получать дешёвую «запятую» вместо реального восстановления.
+        В голове это выглядит как честный обмен: затяжка снимет тильт, соберёт внимание, уберёт скуку или красиво закроет момент после еды и разговора.
       </p>
     </div>
+
     <div class="card">
-      <div class="label">Мини-совет от себя</div>
+      <div class="label">Что происходит на самом деле</div>
+      <div class="story-list">
+        <div class="story-step">
+          <div class="story-ico">🎭</div>
+          <div class="story-txt">Никотин не создаёт энергию — он сам формирует зуд отмены, а затем лишь на пару минут приглушает его.</div>
+        </div>
+        <div class="story-step">
+          <div class="story-ico">📉</div>
+          <div class="story-txt">Ты не поднимаешься выше нормы: затяжка просто возвращает тебя в исходный ноль, оставляя откат и пустоту.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="label">Как я хочу помочь в StopWave</div>
       <div class="quote-box">
-        Не пытайся бросить «навсегда с понедельника». Твоя задача — выигрывать одну волну тяги за раз. Переждал 15 секунд, сменил состояние — значит уже взял верх.
+        Волна тяги идёт не вечно — её пик проседает за пару минут. Пока ты проходишь 4 шага теста под свои варианты, внимание смещается и волна уже начинает спадать. Дальше — упражнения и сброс за 15 секунд, чтобы дожать её до конца.
       </div>
       <button type="button" class="main-btn" id="introToCrave">Понял, открыть режим тяги ⚡</button>
     </div>
@@ -474,6 +511,15 @@
         <div class="step-pill" id="pill2"></div>
         <div class="step-pill" id="pill3"></div>
       </div>
+      <div class="wave-bar-wrap">
+        <div class="wave-bar-meta">
+          <span id="waveStageLabel">Волна на пике</span>
+          <span id="wavePercentLabel">100%</span>
+        </div>
+        <div class="wave-bar-track">
+          <div class="wave-bar-fill" id="waveBarFill"></div>
+        </div>
+      </div>
       <div class="label" id="stepCounter">Шаг 1 из 4 · Локация</div>
       <h2 class="step-title" id="stepQuestion">Где ты сейчас?</h2>
       <p class="step-sub" id="stepHint">Выбери одну точку — подберу упражнение под место.</p>
@@ -481,7 +527,7 @@
 
       <div id="whyBox" style="display:none; flex-direction:column; gap:10px;">
         <input type="text" class="why-input" id="whyInput" maxlength="160" placeholder="Например: представил кайф от нового картриджа..." />
-        <button type="button" class="main-btn" id="whyNextBtn">Показать разбор и сброс →</button>
+        <button type="button" class="main-btn" id="whyNextBtn">Показать разбор и добить волну →</button>
       </div>
     </div>
 
@@ -494,7 +540,7 @@
       <div class="user-why" id="userWhyBox" style="display:none;"></div>
       <div class="breakdown" id="breakdownBox"></div>
 
-      <button type="button" class="main-btn" id="hitBtn">ЗАПУСТИТЬ СБРОС 15 СЕК</button>
+      <button type="button" class="main-btn" id="hitBtn">ДОБИТЬ ВОЛНУ · СБРОС 15 СЕК</button>
 
       <div class="reset-box" id="resetBox">
         <div class="label">Запятая без пара</div>
@@ -584,6 +630,13 @@
       haptic("select");
     }
 
+    const WAVE_STAGES = [
+      { label: "Волна на пике", pct: 100 },
+      { label: "Фокус смещается · спад", pct: 72 },
+      { label: "Пик проседает", pct: 46 },
+      { label: "Остатки импульса · добиваем", pct: 24 }
+    ];
+
     const STEPS = [
       {
         key: "location",
@@ -636,10 +689,10 @@
     ];
 
     const BREAKDOWNS = {
-      fantasy: "Желание возникло при представлении: мозг уже прокрутил чужой картридж и «кайф» заранее. Это аванс дофамина — реального смысла ноль, а откат заберёт энергию.",
-      alcohol: "Сработала связка «снятие тормозов → привычный ритуал». Алкоголь усиливает импульс, но сам пар не сделает вечер лучше.",
-      after_meal: "Мозг привык ставить точку после еды затяжкой. Через 10–15 минут фон выровняется сам, если не подкармливать привычку.",
-      others: "Включился зеркальный триггер — чужой жест спутан с твоей потребностью. Это просто фоновый шум."
+      fantasy: "Иллюзия аванса: мозг прокрутил «кайф» заранее, но никотин не добавляет ресурса — он лишь гасит свой же зуд отмены.",
+      alcohol: "Связка «градус → привычный ритуал». Алкоголь усиливает импульс, но затяжка не сделает вечер лучше.",
+      after_meal: "Привычка ставить точку после еды затяжкой. Через пару минут фон выровняется сам без подпитки.",
+      others: "Зеркальный триггер: чужой жест сработал как сигнал, но реальной нужды в паре нет."
     };
 
     const EXERCISES = {
@@ -702,6 +755,9 @@
     const resultModal = document.getElementById("resultModal");
     const timerEl = document.getElementById("timer");
     const taskEl = document.getElementById("taskText");
+    const waveStageLabel = document.getElementById("waveStageLabel");
+    const wavePercentLabel = document.getElementById("wavePercentLabel");
+    const waveBarFill = document.getElementById("waveBarFill");
 
     function nextExerciseText() {
       const pool = EXERCISES[picks.location] || EXERCISES.home;
@@ -712,6 +768,11 @@
 
     function renderStep() {
       const step = STEPS[currentStep];
+      const wave = WAVE_STAGES[currentStep] || WAVE_STAGES[0];
+      waveStageLabel.textContent = wave.label;
+      wavePercentLabel.textContent = `${wave.pct}%`;
+      waveBarFill.style.width = `${wave.pct}%`;
+
       document.getElementById("stepCounter").textContent = step.counter;
       document.getElementById("stepQuestion").textContent = step.question;
       document.getElementById("stepHint").textContent = step.hint;
