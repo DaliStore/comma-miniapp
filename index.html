@@ -20,14 +20,8 @@
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0;
-      padding: 18px;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      margin: 0; padding: 18px; font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column;
     }
     .screen { display: none; flex-direction: column; gap: 14px; flex: 1; }
     .screen.active { display: flex; }
@@ -40,39 +34,23 @@
     #screenHome .home-actions { padding-top: 12px; gap: 9px; }
     .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px;
     }
     .row-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     button, a.link-btn { touch-action: manipulation; position: relative; z-index: 2; }
     .back-btn, .ghost-btn, a.link-btn {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 9px 14px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      border-radius: 12px; padding: 9px 14px; font-size: 14px; font-weight: 600; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
     .ghost-btn { color: var(--muted); }
     #goAbout.ghost-btn, #supportLinkHome.link-btn { background: var(--card); border-color: var(--border); color: var(--text); }
     .back-btn:active, .ghost-btn:active, a.link-btn:active { transform: scale(.97); }
     .hero { margin-top: 12px; margin-bottom: 4px; }
     .hero-badge {
-      display: inline-block; font-size: 12px; color: #c8d0de;
-      background: rgba(255,255,255,.04); border: 1px solid var(--border);
-      border-radius: 999px; padding: 6px 12px; margin-bottom: 12px;
+      display: inline-block; font-size: 12px; color: #c8d0de; background: rgba(255,255,255,.04);
+      border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; margin-bottom: 12px;
     }
     .hero h1 { margin: 0 0 8px 0; font-size: 30px; font-weight: 800; line-height: 1.15; }
     .hero p { margin: 0; font-size: 15px; color: var(--muted); line-height: 1.45; }
@@ -99,10 +77,8 @@
     .author-header { display: flex; align-items: center; gap: 14px; }
     .author-avatar {
       width: 54px; height: 54px; border-radius: 16px;
-      background: linear-gradient(135deg, #27324d, #181c26);
-      border: 1px solid rgba(143,176,255,.35);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 24px; font-weight: 800; color: #8fb0ff; flex-shrink: 0;
+      background: linear-gradient(135deg, #27324d, #181c26); border: 1px solid rgba(143,176,255,.35);
+      display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 800; color: #8fb0ff; flex-shrink: 0;
     }
     .author-name { margin: 0; font-size: 22px; font-weight: 800; }
     .author-role { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
@@ -123,7 +99,26 @@
     .story-ico { font-size: 18px; line-height: 1.3; flex-shrink: 0; }
     .story-txt strong, .intro-list strong { color: var(--text); }
     .intro-title { margin: 0; font-size: 20px; font-weight: 800; }
+    .intro-text { margin: 0; font-size: 14.5px; line-height: 1.5; color: #c8ceda; }
     .quote-box { border-left: 3px solid #8fb0ff; padding: 6px 0 6px 12px; font-size: 14px; color: var(--text); line-height: 1.48; }
+    .plan-acc {
+      border: 1px solid var(--border); background: rgba(255,255,255,.025);
+      border-radius: 16px; overflow: hidden;
+    }
+    .plan-acc-btn {
+      width: 100%; border: 0; background: transparent; color: var(--text); padding: 14px 16px;
+      font-size: 15px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      text-align: left; cursor: pointer;
+    }
+    .plan-acc-btn:active { background: rgba(255,255,255,.05); }
+    .plan-acc-chev { color: #8fb0ff; font-size: 16px; transition: transform .2s ease; }
+    .plan-acc.open .plan-acc-chev { transform: rotate(90deg); }
+    .plan-acc-panel {
+      display: none; padding: 0 14px 14px; border-top: 1px solid rgba(255,255,255,.06);
+    }
+    .plan-acc.open .plan-acc-panel { display: block; padding-top: 12px; }
+    .plan-two-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .plan-two-grid .plan-acc-btn { padding: 14px 12px; font-size: 14px; }
     .stat-pill-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .stat-mini { background: rgba(255,255,255,.03); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
     .stat-mini .val { font-size: 18px; font-weight: 800; margin-top: 4px; }
@@ -157,8 +152,7 @@
     .choice-btn {
       width: 100%; border: 1px solid var(--border); background: rgba(255,255,255,.03);
       color: var(--text); border-radius: 16px; padding: 14px 16px; text-align: left;
-      font-size: 15px; font-weight: 700; cursor: pointer;
-      display: flex; justify-content: space-between; align-items: center;
+      font-size: 15px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
       user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
     }
     .choices.grid-2 .choice-btn { padding: 14px 12px; font-size: 14px; }
@@ -215,10 +209,10 @@
         <span class="mode-emoji">🧠</span>
         <div>
           <div class="mode-title">Эмоциональная подготовка</div>
-          <div class="mode-sub">Механика никотина, что мы получаем от никотина на самом деле и в чём глубоко заблуждаемся.</div>
+          <div class="mode-sub">План из 3 шагов: механизмы никотина, выбор формата и детальный разбор по Аллену Карру.</div>
         </div>
       </div>
-      <div class="mode-foot"><span>Займёт 1 минуту · Разбор иллюзии</span><span>→</span></div>
+      <div class="mode-foot"><span>Займёт 1 минуту · План подготовки</span><span>→</span></div>
     </button>
     <button type="button" class="mode-btn crave" id="goCrave">
       <div class="mode-head">
@@ -271,39 +265,75 @@
   <section class="screen" id="screenIntro">
     <button type="button" class="back-btn" data-back>← Назад</button>
     <div class="card">
-      <div class="label">1. Что мы думаем, что даёт никотин</div>
-      <h2 class="intro-title">Кажется, что он закрывает почти всё</h2>
-      <ul class="intro-list">
-        <li><span>😌</span><span><strong>Успокаивает и снимает стресс</strong> — будто гасит тильт после тяжёлого разговора.</span></li>
-        <li><span>🎯</span><span><strong>Собирает фокус</strong> — кажется, что без затяжки не зайти в задачу.</span></li>
-        <li><span>⚡</span><span><strong>Даёт энергию и бодрость</strong> — «включает» утром или при просадке.</span></li>
-        <li><span>🛋️</span><span><strong>Убирает скуку и пустоту</strong> — заполняет паузу, когда нечем занять руки.</span></li>
-        <li><span>🍽️</span><span><strong>Ставит точку после еды или кофе</strong> — привычный ритуал «завершения».</span></li>
-        <li><span>🍻</span><span><strong>Помогает в компании</strong> — держит ритм на прогулке или отдыхе.</span></li>
-        <li><span>🌙</span><span><strong>Переключает голову</strong> — создаёт иллюзию мини-отпуска посреди дня.</span></li>
-      </ul>
+      <div class="label">План, как избавиться от никотина</div>
+      <h2 class="intro-title">3 шага моральной подготовки</h2>
+      <p class="intro-text">Наш план состоит из трёх шагов: они помогут подготовить голову морально, убрать лишний страх перед отказом и спокойно зайти в жизнь без тяги.</p>
     </div>
     <div class="card">
-      <div class="label">2. Что реально делает никотин в этих случаях</div>
-      <h2 class="intro-title">Не даёт плюс — только глушит свой минус</h2>
-      <ul class="intro-list">
-        <li><span>🔁</span><span><strong>Сначала создаёт зуд отмены</strong> — мозг начинает требовать дозу уже через пару десятков минут.</span></li>
-        <li><span>📉</span><span><strong>Возвращает в ноль, а не в ресурс</strong> — затяжка лишь снимает напряжение, которое сама же и вызвала.</span></li>
-        <li><span>🪫</span><span><strong>Крадёт базовую энергию</strong> — после короткого «ровно» приходит откат, апатия и раздражение.</span></li>
-        <li><span>🎭</span><span><strong>Подменяет отдых</strong> — ты не восстанавливаешься, а просто ставишь паузу на счётчик.</span></li>
-        <li><span>⛓️</span><span><strong>Закрепляет триггеры</strong> — еда, дорога и отдых привязываются к паре, и без неё всё кажется пресным.</span></li>
-      </ul>
+      <div class="label">Шаг 1</div>
+      <div class="plan-acc" data-acc>
+        <button type="button" class="plan-acc-btn" aria-expanded="false">
+          <span>🧬 Механизмы никотина</span>
+          <span class="plan-acc-chev">›</span>
+        </button>
+        <div class="plan-acc-panel">
+          <ul class="intro-list">
+            <li><span>🔁</span><span><strong>Петля отмены:</strong> через 30–60 минут уровень падает — возникает зуд, который мозг путает со стрессом.</span></li>
+            <li><span>📉</span><span><strong>Минус вместо плюса:</strong> затяжка не даёт ресурс выше нормы, а лишь глушит дискомфорт от прошлой дозы.</span></li>
+            <li><span>⚡</span><span><strong>Скачки давления и адреналина:</strong> отсюда ложная бодрость, а потом апатия, лень и пустота.</span></li>
+            <li><span>🧠</span><span><strong>Привязка к триггерам:</strong> еда, дорога, скука и злость склеиваются с паром в один автопилот.</span></li>
+          </ul>
+        </div>
+      </div>
     </div>
     <div class="card">
-      <div class="label">3. Как я хочу помочь в StopWave</div>
-      <h2 class="intro-title">Сбиваем волну по шагам, а не силой воли</h2>
-      <ul class="intro-list">
-        <li><span>🌊</span><span><strong>Показываем, что волна конечна</strong> — пик тяги не держится вечно, его можно переждать.</span></li>
-        <li><span>🧭</span><span><strong>Гасим волну уже в тесте</strong> — 4 коротких шага под твою локацию и настроение смещают фокус и просаживают пик.</span></li>
-        <li><span>🧠</span><span><strong>Снимаем иллюзию в моменте</strong> — короткий разбор ломает автопилот «дай ещё одну тягу».</span></li>
-        <li><span>⏱️</span><span><strong>Добиваем за 15 секунд</strong> — точечные упражнения под место и состояние доводят волну до конца.</span></li>
-        <li><span>📊</span><span><strong>Фиксируем победы</strong> — счётчик волн и триггеров показывает, что ты управляешь процессом.</span></li>
-      </ul>
+      <div class="label">Шаг 2 · Выбери, что куришь</div>
+      <div class="plan-two-grid">
+        <div class="plan-acc" data-acc>
+          <button type="button" class="plan-acc-btn" aria-expanded="false">
+            <span>🚬 Сигареты</span>
+            <span class="plan-acc-chev">›</span>
+          </button>
+          <div class="plan-acc-panel">
+            <ul class="intro-list">
+              <li><span>⏱️</span><span><strong>Ритм по пачке:</strong> перекуры режут день на куски.</span></li>
+              <li><span>🔥</span><span><strong>Дым и запах:</strong> бьёт по выносливости и остаётся якорем.</span></li>
+              <li><span>🍽️</span><span><strong>Точка после еды:</strong> привычный сигнал «пора выйти».</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="plan-acc" data-acc>
+          <button type="button" class="plan-acc-btn" aria-expanded="false">
+            <span>💨 Вейпы</span>
+            <span class="plan-acc-chev">›</span>
+          </button>
+          <div class="plan-acc-panel">
+            <ul class="intro-list">
+              <li><span>♾️</span><span><strong>Постоянный доступ:</strong> рецепторы не отдыхают дома и за столом.</span></li>
+              <li><span>🍬</span><span><strong>Вкус-маскировка:</strong> сладость прячет жёсткость солевой дозы.</span></li>
+              <li><span>📉</span><span><strong>Резкий откат:</strong> быстрый спад тянет в сонливость и раздражение.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="label">Шаг 3 · Детальный план Аллена Карра</div>
+      <div class="plan-acc" data-acc>
+        <button type="button" class="plan-acc-btn" aria-expanded="false">
+          <span>📜 План действий и обещание</span>
+          <span class="plan-acc-chev">›</span>
+        </button>
+        <div class="plan-acc-panel">
+          <ul class="intro-list">
+            <li><span>1️⃣</span><span><strong>Дай себе ясное обещание:</strong> я больше не курю — ни сигареты, ни вейпы, ни «один раз».</span></li>
+            <li><span>2️⃣</span><span><strong>Узнай монстра:</strong> внутри живёт маленький «никотиновый монстр», который требует только новую дозу.</span></li>
+            <li><span>3️⃣</span><span><strong>Никаких потерь:</strong> ты не жертвуешь кайфом — ты выходишь из платной ловушки.</span></li>
+            <li><span>4️⃣</span><span><strong>Не завидуй курящим:</strong> они не получают плюс — они лишь тушат свой зуд отмены.</span></li>
+            <li><span>5️⃣</span><span><strong>Пережди первые дни:</strong> физический голод уходит быстро; главное — не поверить торгу в голове.</span></li>
+          </ul>
+        </div>
+      </div>
       <button type="button" class="main-btn" id="introToCrave">Понял, открыть режим тяги ⚡</button>
     </div>
   </section>
@@ -408,6 +438,15 @@
       try { window.scrollTo(0, 0); } catch (_) {}
       haptic("select");
     }
+    document.querySelectorAll("#screenIntro [data-acc] .plan-acc-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const box = btn.closest("[data-acc]");
+        if (!box) return;
+        const isOpen = box.classList.toggle("open");
+        btn.setAttribute("aria-expanded", String(isOpen));
+        haptic("select");
+      });
+    });
     const WAVE_STAGES = [
       { label: "Волна на пике", pct: 100 }, { label: "Фокус смещается · спад", pct: 72 },
       { label: "Пик проседает", pct: 46 }, { label: "Остатки импульса · добиваем", pct: 24 }
