@@ -585,7 +585,7 @@
       intervalId = setInterval(() => { sec -= 1; timerEl.textContent = Math.max(0, sec); if (sec <= 0) clearInterval(intervalId); }, 1000);
     }
     function onTap(el, h) { if (el) el.addEventListener("click", h); }
-    onTap(document.getElementById("goIntro"), () => window.location.assign("./intro.html"));
+    onTap(document.getElementById("goIntro"), () => showScreen("intro"));
     onTap(document.getElementById("goAbout"), () => showScreen("about"));
     onTap(document.getElementById("goCrave"), () => { resetQuiz(); showScreen("crave"); });
     onTap(document.getElementById("introToCrave"), () => { resetQuiz(); showScreen("crave"); });
