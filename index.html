@@ -72,6 +72,59 @@
     }
     .mode-btn.intro .mode-foot { color: #8fb0ff; }
     .mode-btn.crave .mode-foot { color: #ff8b8b; }
+    .streak-card {
+      display: none;
+      background: linear-gradient(180deg, rgba(25,33,50,.92), rgba(18,22,32,.96));
+      border: 1px solid rgba(143,176,255,.32);
+      border-radius: 20px;
+      padding: 14px 16px;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .streak-card.active { display: flex; }
+    .streak-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .streak-attempt {
+      font-size: 12px;
+      font-weight: 700;
+      color: #8fb0ff;
+      background: rgba(143,176,255,.12);
+      border: 1px solid rgba(143,176,255,.28);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+    .streak-days {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .streak-clock {
+      text-align: center;
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: .04em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+    .streak-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding-top: 9px;
+      font-size: 12.5px;
+      color: #c8d0de;
+    }
+    .streak-note {
+      font-size: 12.5px;
+      line-height: 1.42;
+      color: var(--muted);
+    }
     .home-actions { margin-top: auto; padding-top: 14px; display: flex; flex-direction: column; gap: 10px; }
     .home-footer { text-align: center; font-size: 13px; color: var(--muted); }
     .author-header { display: flex; align-items: center; gap: 14px; }
@@ -129,6 +182,19 @@
     }
     .enemy-badge.small { background: rgba(255,193,7,.14); color: #ffd452; border: 1px solid rgba(255,193,7,.3); }
     .enemy-badge.big { background: rgba(255,99,99,.14); color: #ff8b8b; border: 1px solid rgba(255,99,99,.32); }
+    .ready-btn {
+      align-self: center;
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 28px;
+      font-size: 15px;
+      font-weight: 800;
+      background: var(--accent);
+      color: var(--bg);
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    .ready-btn:active { transform: scale(.97); }
     .stat-pill-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .stat-mini { background: rgba(255,255,255,.03); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
     .stat-mini .val { font-size: 18px; font-weight: 800; margin-top: 4px; }
@@ -219,7 +285,7 @@
         <span class="mode-emoji">🧠</span>
         <div>
           <div class="mode-title">Эмоциональная подготовка</div>
-          <div class="mode-sub">План подготовки: узнай врага в лицо, выстрой решение и среду и спокойно зайди в жизнь без тяги.</div>
+          <div class="mode-sub">План подготовки: узнай врага в лицо, выстрой решение и среду и закрепи свободу.</div>
         </div>
       </div>
       <div class="mode-foot"><span>Займёт 1 минуту · План подготовки</span><span>→</span></div>
@@ -234,6 +300,18 @@
       </div>
       <div class="mode-foot"><span>Экстренный сброс · Сбить волну тяги</span><span>→</span></div>
     </button>
+    <div class="streak-card" id="streakCard">
+      <div class="streak-top">
+        <span class="streak-attempt" id="streakAttempt">Попытка №1</span>
+        <span class="streak-days" id="streakDays">Держится 0 дн.</span>
+      </div>
+      <div class="streak-clock" id="streakClock">00:00:00</div>
+      <div class="streak-foot">
+        <span id="streakDate">—</span>
+        <span id="streakStage">Пик: 1–3 дня</span>
+      </div>
+      <div class="streak-note" id="streakNote">Первые 3 дня самые сложные — дальше запускается режим, когда тело перестраивается.</div>
+    </div>
     <div class="home-actions">
       <div class="row-top">
         <button type="button" class="ghost-btn" id="goAbout" style="flex:1;">👤 Об авторе</button>
@@ -423,8 +501,42 @@
           <div class="quote-box">Перестань смотреть на курящих как на людей, которые наслаждаются. Они не получают удовольствие — они лишь убирают ломку от прошлого курения. На самом деле они очень сильно завидуют некурящим, но боятся выйти из системы, а ты уже нет.</div>
         </div>
       </div>
+    </div>
 
-      <button type="button" class="main-btn" id="introToCrave">Понял, открыть режим тяги ⚡</button>
+    <div class="card">
+      <div class="label">Шаг 3</div>
+      <h2 class="intro-title">Закрепление: ты уже свободен</h2>
+
+      <div class="plan-acc" data-acc>
+        <button type="button" class="plan-acc-btn" aria-expanded="false">
+          <span>🧠 Эмоциональная тяга: напоминай себе, что там пусто</span>
+          <span class="plan-acc-chev">›</span>
+        </button>
+        <div class="plan-acc-panel">
+          <ul class="intro-list">
+            <li><span>•</span><span>Никотин не даёт ничего: ни расслабления, ни концентрации, ни поддержки.</span></li>
+            <li><span>•</span><span>Ты не борешься и не терпишь — ты не кормишь монстра.</span></li>
+            <li><span>•</span><span>Ты уже свободен — с момента решения. Не «станешь» — уже.</span></li>
+            <li><span>•</span><span>Когда приходит мысль «может, покурить?» — скажи: «Это монстр. Он просит внимание. Я не кормлю. Там пусто. Я проверял.»</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="plan-acc accent-card" data-acc>
+        <button type="button" class="plan-acc-btn" aria-expanded="false">
+          <span>🌊 Физическая тяга — это волна. Приложение помогает её пройти</span>
+          <span class="plan-acc-chev">›</span>
+        </button>
+        <div class="plan-acc-panel">
+          <ul class="intro-list">
+            <li><span>•</span><span>Тяга — это волна: накатывает → держится 2–5 минут → уходит. Ты не борешься — ты даёшь ей пройти.</span></li>
+            <li><span>•</span><span>Когда накрыло — открой приложение: оно проведёт тебя через волну (дыхание, вода, точка, переключение).</span></li>
+            <li><span>•</span><span>Не обдумывай. Не копай. Не проверяй. Просто делай то, что говорит приложение — и волна уйдёт.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <button type="button" class="ready-btn" id="readyBtn">Я готов</button>
     </div>
   </section>
   <section class="screen" id="screenCrave">
@@ -537,6 +649,63 @@
         haptic("select");
       });
     });
+
+    const STREAK_KEY = "stopwave_streak_v1";
+    let streak = { active: false, attempt: 1, startTs: null };
+    try {
+      const rawStreak = localStorage.getItem(STREAK_KEY);
+      if (rawStreak) {
+        const parsed = JSON.parse(rawStreak);
+        streak = {
+          active: Boolean(parsed.active && parsed.startTs),
+          attempt: Math.max(1, Number(parsed.attempt) || 1),
+          startTs: parsed.startTs ? Number(parsed.startTs) : null
+        };
+      }
+    } catch (_) {}
+
+    const streakCard = document.getElementById("streakCard");
+    const streakAttemptEl = document.getElementById("streakAttempt");
+    const streakDaysEl = document.getElementById("streakDays");
+    const streakClockEl = document.getElementById("streakClock");
+    const streakDateEl = document.getElementById("streakDate");
+    const streakStageEl = document.getElementById("streakStage");
+    const streakNoteEl = document.getElementById("streakNote");
+
+    function pad2(n) { return String(n).padStart(2, "0"); }
+    function saveStreak() {
+      try { localStorage.setItem(STREAK_KEY, JSON.stringify(streak)); } catch (_) {}
+    }
+    function renderStreak() {
+      if (!streak.active || !streak.startTs) {
+        streakCard.classList.remove("active");
+        return;
+      }
+      streakCard.classList.add("active");
+      const elapsedSec = Math.max(0, Math.floor((Date.now() - streak.startTs) / 1000));
+      const days = Math.floor(elapsedSec / 86400);
+      const hours = Math.floor((elapsedSec % 86400) / 3600);
+      const mins = Math.floor((elapsedSec % 3600) / 60);
+      const secs = elapsedSec % 60;
+
+      streakAttemptEl.textContent = `Попытка №${streak.attempt}`;
+      streakDaysEl.textContent = `Держится ${days} дн.`;
+      streakClockEl.textContent = `${pad2(days * 24 + hours)}:${pad2(mins)}:${pad2(secs)}`;
+      streakDateEl.textContent = new Date().toLocaleDateString("ru-RU", { day: "2-digit", month: "long", year: "numeric" });
+
+      if (days < 3) {
+        streakStageEl.textContent = "Пик: 1–3 дня";
+        streakNoteEl.textContent = "Первые 3 дня самые сложные — организм выводит остатки и проверяет старые привычки.";
+      } else if (days < 14) {
+        streakStageEl.textContent = "Режим перестройки";
+        streakNoteEl.textContent = "Тело перестраивается: дофамин и сон выравниваются, главное — не верить разовым торгам.";
+      } else {
+        streakStageEl.textContent = "Закрепление";
+        streakNoteEl.textContent = "Основной шторм позади — держи новые тропинки и не проверяй себя «одной затяжкой».";
+      }
+    }
+    setInterval(renderStreak, 1000);
+
     const WAVE_STAGES = [
       { label: "Волна на пике", pct: 100 }, { label: "Фокус смещается · спад", pct: 72 },
       { label: "Пик проседает", pct: 46 }, { label: "Остатки импульса · добиваем", pct: 24 }
@@ -661,7 +830,8 @@
       try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {}
     }
     function showResultModal() {
-      const days = Math.max(0, Math.floor((Date.now() - state.startTs) / 86400000));
+      const baseTs = streak.active && streak.startTs ? streak.startTs : state.startTs;
+      const days = Math.max(0, Math.floor((Date.now() - baseTs) / 86400000));
       const est = Math.min(95, Math.max(5, days * 4 + state.waves * 2));
       document.getElementById("resultTitle").textContent = `Держишься ${days} дн.`;
       document.getElementById("cleanEstimate").textContent = `~${est}% (ориентир)`;
@@ -678,7 +848,18 @@
     onTap(document.getElementById("goIntro"), () => showScreen("intro"));
     onTap(document.getElementById("goAbout"), () => showScreen("about"));
     onTap(document.getElementById("goCrave"), () => { resetQuiz(); showScreen("crave"); });
-    onTap(document.getElementById("introToCrave"), () => { resetQuiz(); showScreen("crave"); });
+    onTap(document.getElementById("readyBtn"), () => {
+      if (streak.active && streak.startTs) streak.attempt += 1;
+      else streak.attempt = 1;
+      streak.active = true;
+      streak.startTs = Date.now();
+      state.startTs = streak.startTs;
+      saveStreak();
+      renderStats();
+      renderStreak();
+      haptic("notify", "success");
+      showScreen("home");
+    });
     document.querySelectorAll("[data-back]").forEach(btn => onTap(btn, () => showScreen("home")));
     onTap(document.getElementById("moodTooltipClose"), hideMoodTooltip);
     onTap(document.getElementById("restartQuizBtn"), () => { resetQuiz(); haptic("select"); });
@@ -715,7 +896,7 @@
       if (choice.dataset.stepKey === "mood" && longPressTriggered) { longPressTriggered = false; return; }
       picks[choice.dataset.stepKey] = choice.dataset.val; haptic("select"); currentStep += 1; renderStep();
     });
-    renderStep(); renderStats();
+    renderStep(); renderStats(); renderStreak();
   </script>
 </body>
 </html>
