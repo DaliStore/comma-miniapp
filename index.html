@@ -22,6 +22,7 @@
     body {
       margin: 0; padding: 18px; font-family: system-ui, -apple-system, sans-serif;
       background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column;
+      overflow-x: hidden;
     }
     .screen { display: none; flex-direction: column; gap: 14px; flex: 1; }
     .screen.active { display: flex; }
@@ -36,6 +37,7 @@
     .card {
       background: var(--card); border: 1px solid var(--border);
       border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px;
+      min-width: 0;
     }
     .row-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     button, a.link-btn { touch-action: manipulation; position: relative; z-index: 2; }
@@ -80,6 +82,8 @@
       padding: 14px 16px;
       flex-direction: column;
       gap: 10px;
+      min-width: 0;
+      overflow: hidden;
     }
     .streak-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .streak-attempt {
@@ -107,14 +111,18 @@
     .streak-editor {
       display: none; flex-direction: column; gap: 10px;
       border-top: 1px solid rgba(255,255,255,.08); padding-top: 10px;
+      min-width: 0; width: 100%;
     }
     .streak-editor.open { display: flex; }
-    .streak-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .streak-field { display: flex; flex-direction: column; gap: 4px; }
+    .streak-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .streak-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; width: 100%; }
     .streak-field label { font-size: 11px; color: var(--muted); }
     .streak-input {
-      width: 100%; border: 1px solid var(--border); background: #0d1017;
+      display: block;
+      width: 100%; max-width: 100%; min-width: 0;
+      border: 1px solid var(--border); background: #0d1017;
       color: var(--text); border-radius: 11px; padding: 9px 10px; font-size: 13px; outline: none;
+      -webkit-appearance: none; appearance: none;
     }
     .home-actions { margin-top: auto; padding-top: 14px; display: flex; flex-direction: column; gap: 10px; }
     .home-footer { text-align: center; font-size: 13px; color: var(--muted); }
@@ -153,6 +161,7 @@
       font-size: 15px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 10px;
       text-align: left; cursor: pointer;
     }
+    .plan-acc-btn:active { background: rgba(255,255,255,.05); }
     .plan-acc-chev { color: #8fb0ff; font-size: 18px; transition: transform .2s ease; flex-shrink: 0; }
     .plan-acc.open .plan-acc-chev { transform: rotate(90deg); }
     .plan-acc-panel { display: none; padding: 0 14px 14px; border-top: 1px solid rgba(255,255,255,.06); }
@@ -169,9 +178,6 @@
       font-size: 15px; font-weight: 800; background: var(--accent); color: var(--bg); cursor: pointer; margin-top: 4px;
     }
     .ready-btn:active { transform: scale(.97); }
-    .stat-pill-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .stat-mini { background: rgba(255,255,255,.03); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
-    .stat-mini .val { font-size: 18px; font-weight: 800; margin-top: 4px; }
     .top {
       display: flex; justify-content: space-between; align-items: center;
       background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px;
@@ -247,13 +253,6 @@
       width: 100%; border: 1px solid var(--border); background: #1f232b;
       color: var(--text); border-radius: 14px; padding: 14px; font-size: 15px; font-weight: 700; cursor: pointer;
     }
-    .result-modal {
-      display: none; border: 1px solid rgba(143,176,255,.35); background: #121722;
-      border-radius: 18px; padding: 16px; gap: 10px; flex-direction: column;
-    }
-    .result-modal.show { display: flex; }
-    .result-title { font-size: 18px; font-weight: 800; margin: 0; }
-    .result-note { font-size: 13px; color: var(--muted); line-height: 1.45; }
     .log { font-size: 13px; color: var(--muted); line-height: 1.5; }
   </style>
 </head>
@@ -287,7 +286,7 @@
     <div class="streak-card" id="streakCard">
       <div class="streak-top">
         <span class="streak-attempt" id="streakAttempt">Попытка №1</span>
-        <span class="streak-days" id="streakDays">Держится 0 дн.</span>
+        <span class="streak-days" id="streakDays">Держишься 0 дн.</span>
       </div>
       <div class="streak-clock" id="streakClock">00:00:00</div>
       <div class="streak-foot">
@@ -303,7 +302,7 @@
             <input type="number" min="1" class="streak-input" id="editAttemptInput" />
           </div>
           <div class="streak-field">
-            <label for="editDaysInput">Держится дней</label>
+            <label for="editDaysInput">Продержался n дней</label>
             <input type="number" min="0" class="streak-input" id="editDaysInput" />
           </div>
         </div>
@@ -446,19 +445,6 @@
         <div class="task" id="taskText"></div>
         <button type="button" class="done-btn" id="doneBtn">Отпустило (+1 волна)</button>
       </div>
-      <div class="result-modal" id="resultModal">
-        <div class="label">Волна сбита · Итог</div>
-        <h3 class="result-title" id="resultTitle">Держишься 0 дн.</h3>
-        <div class="stat-pill-row">
-          <div class="stat-mini"><div class="label">Ориентир очистки</div><div class="val" id="cleanEstimate">~5%</div></div>
-          <div class="stat-mini"><div class="label">Пик перестройки</div><div class="val" id="peakWindow">1–3 дня</div></div>
-        </div>
-        <div class="result-note" id="resultNote"></div>
-        <div class="row-top">
-          <button type="button" class="ghost-btn" id="closeResultBtn" style="flex:1;">Закрыть</button>
-          <a class="link-btn" id="supportLinkResult" href="./support.html" style="flex:1;">💛 Поддержать автора</a>
-        </div>
-      </div>
     </div>
     <div class="card">
       <div class="label">Последние волны</div>
@@ -471,7 +457,7 @@
     const ADMIN_URL = "https://t.me/Skarr_wer";
     const tg = window.Telegram?.WebApp;
     try { tg?.ready?.(); tg?.expand?.(); } catch (_) {}
-    document.querySelectorAll("#supportLinkHome, #supportLinkAbout, #supportLinkResult").forEach((a) => {
+    document.querySelectorAll("#supportLinkHome, #supportLinkAbout").forEach((a) => {
       a.href = SUPPORT_URL; a.removeAttribute("target");
       a.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); window.location.assign(SUPPORT_URL); });
     });
@@ -549,7 +535,7 @@
       streakAttemptEl.textContent = `Попытка №${streak.attempt}`;
       streakEditor.classList.toggle("open", streak.editorOpen);
       if (!streak.active || !streak.startTs) {
-        streakDaysEl.textContent = "Держится 0 дн.";
+        streakDaysEl.textContent = "Держишься 0 дн.";
         streakClockEl.textContent = "00:00:00";
         streakDateEl.textContent = new Date().toLocaleDateString("ru-RU", { day: "2-digit", month: "long", year: "numeric" });
         streakStageEl.textContent = "Таймер выключен";
@@ -563,7 +549,7 @@
       const hours = Math.floor((elapsedSec % 86400) / 3600);
       const mins = Math.floor((elapsedSec % 3600) / 60);
       const secs = elapsedSec % 60;
-      streakDaysEl.textContent = `Держится ${days} дн.`;
+      streakDaysEl.textContent = `Держишься ${days} дн.`;
       streakClockEl.textContent = `${pad2(days * 24 + hours)}:${pad2(mins)}:${pad2(secs)}`;
       streakDateEl.textContent = new Date(streak.startTs).toLocaleDateString("ru-RU", { day: "2-digit", month: "long", year: "numeric" });
       if (days < 3) { streakStageEl.textContent = "Пик: 1–3 дня"; streakNoteEl.textContent = "Первые 3 дня самые сложные — организм выводит остатки и проверяет старые привычки."; }
@@ -672,7 +658,7 @@
     const moodTooltipBody = document.getElementById("moodTooltipBody"), whyBox = document.getElementById("whyBox");
     const whyInput = document.getElementById("whyInput"), summaryTags = document.getElementById("summaryTags");
     const userWhyBox = document.getElementById("userWhyBox"), breakdownBox = document.getElementById("breakdownBox");
-    const resetBox = document.getElementById("resetBox"), resultModal = document.getElementById("resultModal");
+    const resetBox = document.getElementById("resetBox");
     const timerEl = document.getElementById("timer"), taskEl = document.getElementById("taskText");
     const waveStageLabel = document.getElementById("waveStageLabel"), wavePercentLabel = document.getElementById("wavePercentLabel");
     const waveBarFill = document.getElementById("waveBarFill");
@@ -728,12 +714,11 @@
       else userWhyBox.style.display = "none";
       breakdownBox.textContent = pickComboBreakdown();
       taskEl.textContent = pickComboExercise();
-      resultModal.classList.remove("show");
       quizCard.style.display = "none"; actionCard.style.display = "flex";
     }
 
     function resetQuiz() {
-      clearInterval(intervalId); resetBox.classList.remove("show"); resultModal.classList.remove("show"); hideMoodTooltip();
+      clearInterval(intervalId); resetBox.classList.remove("show"); hideMoodTooltip();
       currentStep = 0; picks.location = null; picks.mood = null; picks.context = null; picks.why = "";
       actionCard.style.display = "none"; quizCard.style.display = "flex"; renderStep();
     }
@@ -753,19 +738,8 @@
       try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {}
     }
 
-    function showResultModal() {
-      const baseTs = streak.active && streak.startTs ? streak.startTs : state.startTs;
-      const days = Math.max(0, Math.floor((Date.now() - baseTs) / 86400000));
-      const est = Math.min(95, Math.max(5, days * 4 + state.waves * 2));
-      document.getElementById("resultTitle").textContent = `Держишься ${days} дн.`;
-      document.getElementById("cleanEstimate").textContent = `~${est}% (ориентир)`;
-      document.getElementById("peakWindow").textContent = days < 3 ? "1–3 дня" : days < 14 ? "3–14 дней" : "триггеры";
-      document.getElementById("resultNote").textContent = days < 3 ? "Самый резкий этап обычно в первые 72 часа." : "Физический пик позади, дальше главное — не попадаться на чужие сценарии.";
-      resultModal.classList.add("show");
-    }
-
     function startTimer() {
-      clearInterval(intervalId); resultModal.classList.remove("show");
+      clearInterval(intervalId);
       let sec = 60;
       timerEl.textContent = sec;
       taskEl.textContent = pickComboExercise();
@@ -842,14 +816,16 @@
       showProtocol(); startTimer();
     });
     onTap(document.getElementById("hitBtn"), startTimer);
-    onTap(document.getElementById("closeResultBtn"), () => resultModal.classList.remove("show"));
     onTap(document.getElementById("doneBtn"), () => {
       clearInterval(intervalId); resetBox.classList.remove("show");
       const ctxLabel = STEPS[2].options.find(o => o.value === picks.context)?.label || "Фантазия";
       state.waves += 1; state.triggers[ctxLabel] = (state.triggers[ctxLabel] || 0) + 1;
       const time = new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
       state.logs.unshift(`${time} · ${ctxLabel}${picks.why.trim() ? ` — «${picks.why.trim()}»` : ""}`);
-      haptic("notify", "success"); renderStats(); showResultModal();
+      haptic("notify", "success");
+      renderStats();
+      resetQuiz();
+      showScreen("home");
     });
 
     let holdTimer = null, longPressTriggered = false, activeChoice = null;
