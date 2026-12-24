@@ -394,7 +394,6 @@
   <section class="screen" id="screenCrave">
     <div class="row-top">
       <button type="button" class="back-btn" data-back>← Назад</button>
-      <button type="button" class="ghost-btn" id="skipQuizBtn">Сразу 60 сек</button>
     </div>
     <div class="top">
       <div><div class="label">Сбито волн</div><div class="num" id="wavesCount">0</div></div>
@@ -448,7 +447,7 @@
     </div>
     <div class="card">
       <div class="label">Последние волны</div>
-      <div class="log" id="logText">Пока пусто. Пройди быстрый выбор или нажми «Сразу 60 сек».</div>
+      <div class="log" id="logText">Пока пусто. Пройди быстрый выбор, чтобы сбить волну.</div>
     </div>
   </section>
 
@@ -497,6 +496,9 @@
 
     const STREAK_KEY = "stopwave_streak_v2";
     let streak = { active: false, attempt: 1, startTs: null, editorOpen: false };
+    let editorBaseTs = null;
+    let editorInitialDays = 0;
+
     try {
       const rawStreak = localStorage.getItem(STREAK_KEY) || localStorage.getItem("stopwave_streak_v1");
       if (rawStreak) {
@@ -734,7 +736,7 @@
       wavesEl.textContent = state.waves;
       const entries = Object.entries(state.triggers).sort((a,b) => b[1] - a[1]);
       topTriggerEl.textContent = entries.length ? `${entries[0][0]} (${entries[0][1]})` : "—";
-      logEl.innerHTML = state.logs.length ? state.logs.slice(0, 5).map(item => `• ${item}`).join("<br>") : "Пока пусто. Пройди быстрый выбор или нажми «Сразу 60 сек».";
+      logEl.innerHTML = state.logs.length ? state.logs.slice(0, 5).map(item => `• ${item}`).join("<br>") : "Пока пусто. Пройди быстрый выбор, чтобы сбить волну.";
       try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {}
     }
 
@@ -774,9 +776,11 @@
       }
       streak.editorOpen = !streak.editorOpen;
       if (streak.editorOpen) {
-        const curDays = Math.max(0, Math.floor((Date.now() - streak.startTs) / 86400000));
+        const elapsedSec = Math.max(0, Math.floor((Date.now() - streak.startTs) / 1000));
+        editorInitialDays = Math.floor(elapsedSec / 86400);
+        editorBaseTs = streak.startTs;
         editAttemptInput.value = String(streak.attempt);
-        editDaysInput.value = String(curDays);
+        editDaysInput.value = String(editorInitialDays);
         editDateInput.value = toLocalInputValue(streak.startTs);
       }
       renderStreak();
@@ -791,12 +795,11 @@
 
     onTap(document.getElementById("applyEditStartBtn"), () => {
       const attempt = Math.max(1, Number(editAttemptInput.value) || streak.attempt || 1);
-      const parsedDate = editDateInput.value ? new Date(editDateInput.value).getTime() : Date.now();
+      const parsedDate = editDateInput.value ? new Date(editDateInput.value).getTime() : (editorBaseTs || Date.now());
       const baseTs = Number.isFinite(parsedDate) ? parsedDate : Date.now();
-      const daysInput = editDaysInput.value;
-      const finalTs = daysInput !== "" && Number.isFinite(Number(daysInput))
-        ? Date.now() - Math.max(0, Number(daysInput)) * 86400000
-        : baseTs;
+      const newDays = Math.max(0, Math.floor(Number(editDaysInput.value) || 0));
+      const dayDeltaMs = (newDays - editorInitialDays) * 86400000;
+      const finalTs = baseTs - dayDeltaMs;
 
       streak.attempt = attempt;
       streak.active = true;
@@ -811,10 +814,6 @@
     onTap(document.getElementById("moodTooltipClose"), hideMoodTooltip);
     onTap(document.getElementById("restartQuizBtn"), () => { resetQuiz(); haptic("select"); });
     onTap(document.getElementById("whyNextBtn"), () => { picks.why = whyInput.value || ""; haptic("select"); showProtocol(); });
-    onTap(document.getElementById("skipQuizBtn"), () => {
-      picks.location = "home"; picks.mood = "skuka"; picks.context = "fantasy"; picks.why = "";
-      showProtocol(); startTimer();
-    });
     onTap(document.getElementById("hitBtn"), startTimer);
     onTap(document.getElementById("doneBtn"), () => {
       clearInterval(intervalId); resetBox.classList.remove("show");
