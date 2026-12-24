@@ -73,7 +73,7 @@
     .mode-btn.intro .mode-foot { color: #8fb0ff; }
     .mode-btn.crave .mode-foot { color: #ff8b8b; }
     .streak-card {
-      display: none;
+      display: flex;
       background: linear-gradient(180deg, rgba(25,33,50,.92), rgba(18,22,32,.96));
       border: 1px solid rgba(143,176,255,.32);
       border-radius: 20px;
@@ -81,7 +81,6 @@
       flex-direction: column;
       gap: 10px;
     }
-    .streak-card.active { display: flex; }
     .streak-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .streak-attempt {
       font-size: 12px; font-weight: 700; color: #8fb0ff;
@@ -98,6 +97,25 @@
       border-top: 1px solid rgba(255,255,255,.08); padding-top: 9px; font-size: 12.5px; color: #c8d0de;
     }
     .streak-note { font-size: 12.5px; line-height: 1.42; color: var(--muted); }
+    .streak-action-btn {
+      width: 100%; border: 1px solid rgba(143,176,255,.36); background: rgba(143,176,255,.14);
+      color: var(--text); border-radius: 14px; padding: 12px 14px; font-size: 14px; font-weight: 800; cursor: pointer;
+    }
+    .streak-action-btn.editing {
+      background: rgba(255,255,255,.05); border-color: var(--border); color: #d7dae0; font-weight: 700;
+    }
+    .streak-editor {
+      display: none; flex-direction: column; gap: 10px;
+      border-top: 1px solid rgba(255,255,255,.08); padding-top: 10px;
+    }
+    .streak-editor.open { display: flex; }
+    .streak-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .streak-field { display: flex; flex-direction: column; gap: 4px; }
+    .streak-field label { font-size: 11px; color: var(--muted); }
+    .streak-input {
+      width: 100%; border: 1px solid var(--border); background: #0d1017;
+      color: var(--text); border-radius: 11px; padding: 9px 10px; font-size: 13px; outline: none;
+    }
     .home-actions { margin-top: auto; padding-top: 14px; display: flex; flex-direction: column; gap: 10px; }
     .home-footer { text-align: center; font-size: 13px; color: var(--muted); }
     .author-header { display: flex; align-items: center; gap: 14px; }
@@ -125,25 +143,21 @@
     .story-ico { font-size: 18px; line-height: 1.3; flex-shrink: 0; }
     .story-txt strong, .intro-list strong { color: var(--text); }
     .intro-title { margin: 0; font-size: 22px; font-weight: 800; line-height: 1.2; }
-    .intro-text { margin: 0; font-size: 14.5px; line-height: 1.5; color: #c8ceda; }
     .quote-box { border-left: 3px solid #8fb0ff; padding: 6px 0 6px 12px; font-size: 14px; color: var(--text); line-height: 1.48; }
     .plan-acc {
       border: 1px solid var(--border); background: rgba(255,255,255,.025);
       border-radius: 16px; overflow: hidden;
     }
-    .plan-acc.accent-card { border-color: rgba(143,176,255,.35); background: rgba(143,176,255,.06); }
     .plan-acc-btn {
       width: 100%; border: 0; background: transparent; color: var(--text); padding: 14px 16px;
       font-size: 15px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 10px;
       text-align: left; cursor: pointer;
     }
-    .plan-acc-btn:active { background: rgba(255,255,255,.05); }
     .plan-acc-chev { color: #8fb0ff; font-size: 18px; transition: transform .2s ease; flex-shrink: 0; }
     .plan-acc.open .plan-acc-chev { transform: rotate(90deg); }
     .plan-acc-panel { display: none; padding: 0 14px 14px; border-top: 1px solid rgba(255,255,255,.06); }
     .plan-acc.open .plan-acc-panel { display: block; padding-top: 12px; }
     .plan-acc-panel p { margin: 0 0 10px; font-size: 14px; line-height: 1.5; color: #d7dae0; }
-    .plan-acc-panel p:last-child { margin-bottom: 0; }
     .enemy-badge {
       display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px;
       border-radius: 999px; margin-bottom: 6px; letter-spacing: .04em;
@@ -210,19 +224,19 @@
     .summary-tags { display: flex; flex-wrap: wrap; gap: 6px; }
     .tag { font-size: 12px; color: #d7dae0; background: rgba(255,255,255,.06); border: 1px solid var(--border); border-radius: 999px; padding: 5px 10px; }
     .breakdown { border-left: 3px solid #8fb0ff; padding: 6px 0 6px 12px; font-size: 14px; line-height: 1.5; color: #d7dae0; }
-    .combo-hint { font-size: 12.5px; color: var(--muted); background: rgba(255,255,255,.025); border: 1px solid rgba(255,255,255,.07); border-radius: 12px; padding: 10px 12px; line-height: 1.45; }
+    .combo-hint {
+      font-size: 12.5px; color: #c8d0de; background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.08); border-radius: 12px; padding: 10px 12px; line-height: 1.45;
+    }
+    .combo-arrow { color: #8fb0ff; font-weight: 800; margin-right: 4px; }
     .user-why { font-size: 13px; color: var(--muted); background: rgba(255,255,255,.03); border-radius: 12px; padding: 10px 12px; }
     .main-btn {
       width: 100%; border: 0; border-radius: 18px; padding: 18px 16px;
       font-size: 18px; font-weight: 800; background: var(--accent); color: var(--bg); cursor: pointer;
     }
     .main-btn.soft {
-      background: #1b202c;
-      color: #d7dce6;
-      border: 1px solid rgba(255,255,255,.16);
-      font-size: 16px;
-      font-weight: 700;
-      padding: 15px 16px;
+      background: #1b202c; color: #d7dce6; border: 1px solid rgba(255,255,255,.16);
+      font-size: 16px; font-weight: 700; padding: 15px 16px;
     }
     .main-btn.soft:active { transform: scale(.98); background: #232938; }
     .reset-box { display: none; border: 1px solid rgba(255,255,255,.22); border-radius: 16px; padding: 16px; background: rgba(255,255,255,.04); }
@@ -278,9 +292,30 @@
       <div class="streak-clock" id="streakClock">00:00:00</div>
       <div class="streak-foot">
         <span id="streakDate">—</span>
-        <span id="streakStage">Пик: 1–3 дня</span>
+        <span id="streakStage">Таймер выключен</span>
       </div>
-      <div class="streak-note" id="streakNote">Первые 3 дня самые сложные — дальше запускается режим, когда тело перестраивается.</div>
+      <div class="streak-note" id="streakNote">Нажми «Старт», чтобы зафиксировать сегодняшнее число, время и начать отсчёт.</div>
+      <button type="button" class="streak-action-btn" id="streakMainBtn">Старт</button>
+      <div class="streak-editor" id="streakEditor">
+        <div class="streak-grid">
+          <div class="streak-field">
+            <label for="editAttemptInput">Попытка №</label>
+            <input type="number" min="1" class="streak-input" id="editAttemptInput" />
+          </div>
+          <div class="streak-field">
+            <label for="editDaysInput">Держится дней</label>
+            <input type="number" min="0" class="streak-input" id="editDaysInput" />
+          </div>
+        </div>
+        <div class="streak-field">
+          <label for="editDateInput">Дата и время старта</label>
+          <input type="datetime-local" class="streak-input" id="editDateInput" />
+        </div>
+        <div class="row-top">
+          <button type="button" class="ghost-btn" id="cancelEditBtn" style="flex:1;">Отмена</button>
+          <button type="button" class="streak-action-btn" id="applyEditStartBtn" style="flex:1;">Старт</button>
+        </div>
+      </div>
     </div>
     <div class="home-actions">
       <div class="row-top">
@@ -400,7 +435,10 @@
       <div class="summary-tags" id="summaryTags"></div>
       <div class="user-why" id="userWhyBox" style="display:none;"></div>
       <div class="breakdown" id="breakdownBox"></div>
-      <div class="combo-hint" id="comboHintBox"></div>
+      <div class="combo-hint">
+        <span class="combo-arrow">↓</span>
+        При нажатии «60 секунд» появится упражнение под вашу ситуацию — оно поможет убрать физическую тягу. При повторном нажатии упражнение меняется на более удобное.
+      </div>
       <button type="button" class="main-btn soft" id="hitBtn">60 секунд</button>
       <div class="reset-box" id="resetBox">
         <div class="label">Запятая без пара</div>
@@ -471,35 +509,68 @@
       });
     });
 
-    const STREAK_KEY = "stopwave_streak_v1";
-    let streak = { active: false, attempt: 1, startTs: null };
+    const STREAK_KEY = "stopwave_streak_v2";
+    let streak = { active: false, attempt: 1, startTs: null, editorOpen: false };
     try {
-      const rawStreak = localStorage.getItem(STREAK_KEY);
+      const rawStreak = localStorage.getItem(STREAK_KEY) || localStorage.getItem("stopwave_streak_v1");
       if (rawStreak) {
         const parsed = JSON.parse(rawStreak);
-        streak = { active: Boolean(parsed.active && parsed.startTs), attempt: Math.max(1, Number(parsed.attempt) || 1), startTs: parsed.startTs ? Number(parsed.startTs) : null };
+        streak = {
+          active: Boolean(parsed.active && parsed.startTs),
+          attempt: Math.max(1, Number(parsed.attempt) || 1),
+          startTs: parsed.startTs ? Number(parsed.startTs) : null,
+          editorOpen: false
+        };
       }
     } catch (_) {}
-    const streakCard = document.getElementById("streakCard"), streakAttemptEl = document.getElementById("streakAttempt");
-    const streakDaysEl = document.getElementById("streakDays"), streakClockEl = document.getElementById("streakClock");
-    const streakDateEl = document.getElementById("streakDate"), streakStageEl = document.getElementById("streakStage"), streakNoteEl = document.getElementById("streakNote");
+
+    const streakAttemptEl = document.getElementById("streakAttempt");
+    const streakDaysEl = document.getElementById("streakDays");
+    const streakClockEl = document.getElementById("streakClock");
+    const streakDateEl = document.getElementById("streakDate");
+    const streakStageEl = document.getElementById("streakStage");
+    const streakNoteEl = document.getElementById("streakNote");
+    const streakMainBtn = document.getElementById("streakMainBtn");
+    const streakEditor = document.getElementById("streakEditor");
+    const editAttemptInput = document.getElementById("editAttemptInput");
+    const editDaysInput = document.getElementById("editDaysInput");
+    const editDateInput = document.getElementById("editDateInput");
+
     function pad2(n) { return String(n).padStart(2, "0"); }
-    function saveStreak() { try { localStorage.setItem(STREAK_KEY, JSON.stringify(streak)); } catch (_) {} }
+    function toLocalInputValue(ts) {
+      const d = new Date(ts);
+      const off = d.getTimezoneOffset() * 60000;
+      return new Date(d.getTime() - off).toISOString().slice(0, 16);
+    }
+    function saveStreak() {
+      try { localStorage.setItem(STREAK_KEY, JSON.stringify({ active: streak.active, attempt: streak.attempt, startTs: streak.startTs })); } catch (_) {}
+    }
     function renderStreak() {
-      if (!streak.active || !streak.startTs) { streakCard.classList.remove("active"); return; }
-      streakCard.classList.add("active");
+      streakAttemptEl.textContent = `Попытка №${streak.attempt}`;
+      streakEditor.classList.toggle("open", streak.editorOpen);
+      if (!streak.active || !streak.startTs) {
+        streakDaysEl.textContent = "Держится 0 дн.";
+        streakClockEl.textContent = "00:00:00";
+        streakDateEl.textContent = new Date().toLocaleDateString("ru-RU", { day: "2-digit", month: "long", year: "numeric" });
+        streakStageEl.textContent = "Таймер выключен";
+        streakNoteEl.textContent = "Нажми «Старт», чтобы зафиксировать сегодняшнее число, время и начать отсчёт.";
+        streakMainBtn.textContent = "Старт";
+        streakMainBtn.classList.remove("editing");
+        return;
+      }
       const elapsedSec = Math.max(0, Math.floor((Date.now() - streak.startTs) / 1000));
       const days = Math.floor(elapsedSec / 86400);
       const hours = Math.floor((elapsedSec % 86400) / 3600);
       const mins = Math.floor((elapsedSec % 3600) / 60);
       const secs = elapsedSec % 60;
-      streakAttemptEl.textContent = `Попытка №${streak.attempt}`;
       streakDaysEl.textContent = `Держится ${days} дн.`;
       streakClockEl.textContent = `${pad2(days * 24 + hours)}:${pad2(mins)}:${pad2(secs)}`;
-      streakDateEl.textContent = new Date().toLocaleDateString("ru-RU", { day: "2-digit", month: "long", year: "numeric" });
+      streakDateEl.textContent = new Date(streak.startTs).toLocaleDateString("ru-RU", { day: "2-digit", month: "long", year: "numeric" });
       if (days < 3) { streakStageEl.textContent = "Пик: 1–3 дня"; streakNoteEl.textContent = "Первые 3 дня самые сложные — организм выводит остатки и проверяет старые привычки."; }
       else if (days < 14) { streakStageEl.textContent = "Режим перестройки"; streakNoteEl.textContent = "Тело перестраивается: дофамин и сон выравниваются, главное — не верить разовым торгам."; }
       else { streakStageEl.textContent = "Закрепление"; streakNoteEl.textContent = "Основной шторм позади — держи новые тропинки и не проверяй себя «одной затяжкой»."; }
+      streakMainBtn.textContent = "Редактировать";
+      streakMainBtn.classList.add("editing");
     }
     setInterval(renderStreak, 1000);
 
@@ -601,7 +672,6 @@
     const moodTooltipBody = document.getElementById("moodTooltipBody"), whyBox = document.getElementById("whyBox");
     const whyInput = document.getElementById("whyInput"), summaryTags = document.getElementById("summaryTags");
     const userWhyBox = document.getElementById("userWhyBox"), breakdownBox = document.getElementById("breakdownBox");
-    const comboHintBox = document.getElementById("comboHintBox");
     const resetBox = document.getElementById("resetBox"), resultModal = document.getElementById("resultModal");
     const timerEl = document.getElementById("timer"), taskEl = document.getElementById("taskText");
     const waveStageLabel = document.getElementById("waveStageLabel"), wavePercentLabel = document.getElementById("wavePercentLabel");
@@ -657,7 +727,6 @@
       if (picks.why && picks.why.trim()) { userWhyBox.style.display = "block"; userWhyBox.textContent = `Твой ответ: «${picks.why.trim()}»`; }
       else userWhyBox.style.display = "none";
       breakdownBox.textContent = pickComboBreakdown();
-      comboHintBox.textContent = `Подбор упражнения: ${pickComboExercise()}`;
       taskEl.textContent = pickComboExercise();
       resultModal.classList.remove("show");
       quizCard.style.display = "none"; actionCard.style.display = "flex";
@@ -713,12 +782,57 @@
     onTap(document.getElementById("goIntro"), () => showScreen("intro"));
     onTap(document.getElementById("goAbout"), () => showScreen("about"));
     onTap(document.getElementById("goCrave"), () => { resetQuiz(); showScreen("crave"); });
+
     onTap(document.getElementById("readyBtn"), () => {
-      if (streak.active && streak.startTs) streak.attempt += 1;
-      else streak.attempt = 1;
-      streak.active = true; streak.startTs = Date.now(); state.startTs = streak.startTs;
-      saveStreak(); renderStats(); renderStreak(); haptic("notify", "success"); showScreen("home");
+      haptic("notify", "success");
+      showScreen("home");
     });
+
+    onTap(streakMainBtn, () => {
+      if (!streak.active || !streak.startTs) {
+        streak.active = true;
+        streak.startTs = Date.now();
+        streak.editorOpen = false;
+        state.startTs = streak.startTs;
+        saveStreak(); renderStats(); renderStreak();
+        haptic("notify", "success");
+        return;
+      }
+      streak.editorOpen = !streak.editorOpen;
+      if (streak.editorOpen) {
+        const curDays = Math.max(0, Math.floor((Date.now() - streak.startTs) / 86400000));
+        editAttemptInput.value = String(streak.attempt);
+        editDaysInput.value = String(curDays);
+        editDateInput.value = toLocalInputValue(streak.startTs);
+      }
+      renderStreak();
+      haptic("select");
+    });
+
+    onTap(document.getElementById("cancelEditBtn"), () => {
+      streak.editorOpen = false;
+      renderStreak();
+      haptic("select");
+    });
+
+    onTap(document.getElementById("applyEditStartBtn"), () => {
+      const attempt = Math.max(1, Number(editAttemptInput.value) || streak.attempt || 1);
+      const parsedDate = editDateInput.value ? new Date(editDateInput.value).getTime() : Date.now();
+      const baseTs = Number.isFinite(parsedDate) ? parsedDate : Date.now();
+      const daysInput = editDaysInput.value;
+      const finalTs = daysInput !== "" && Number.isFinite(Number(daysInput))
+        ? Date.now() - Math.max(0, Number(daysInput)) * 86400000
+        : baseTs;
+
+      streak.attempt = attempt;
+      streak.active = true;
+      streak.startTs = finalTs;
+      streak.editorOpen = false;
+      state.startTs = streak.startTs;
+      saveStreak(); renderStats(); renderStreak();
+      haptic("notify", "success");
+    });
+
     document.querySelectorAll("[data-back]").forEach(btn => onTap(btn, () => showScreen("home")));
     onTap(document.getElementById("moodTooltipClose"), hideMoodTooltip);
     onTap(document.getElementById("restartQuizBtn"), () => { resetQuiz(); haptic("select"); });
