@@ -82,49 +82,22 @@
       gap: 10px;
     }
     .streak-card.active { display: flex; }
-    .streak-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
+    .streak-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .streak-attempt {
-      font-size: 12px;
-      font-weight: 700;
-      color: #8fb0ff;
-      background: rgba(143,176,255,.12);
-      border: 1px solid rgba(143,176,255,.28);
-      border-radius: 999px;
-      padding: 4px 10px;
+      font-size: 12px; font-weight: 700; color: #8fb0ff;
+      background: rgba(143,176,255,.12); border: 1px solid rgba(143,176,255,.28);
+      border-radius: 999px; padding: 4px 10px;
     }
-    .streak-days {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 600;
-    }
+    .streak-days { font-size: 12px; color: var(--muted); font-weight: 600; }
     .streak-clock {
-      text-align: center;
-      font-size: 30px;
-      font-weight: 900;
-      letter-spacing: .04em;
-      font-variant-numeric: tabular-nums;
-      line-height: 1.15;
+      text-align: center; font-size: 30px; font-weight: 900;
+      letter-spacing: .04em; font-variant-numeric: tabular-nums; line-height: 1.15;
     }
     .streak-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      border-top: 1px solid rgba(255,255,255,.08);
-      padding-top: 9px;
-      font-size: 12.5px;
-      color: #c8d0de;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      border-top: 1px solid rgba(255,255,255,.08); padding-top: 9px; font-size: 12.5px; color: #c8d0de;
     }
-    .streak-note {
-      font-size: 12.5px;
-      line-height: 1.42;
-      color: var(--muted);
-    }
+    .streak-note { font-size: 12.5px; line-height: 1.42; color: var(--muted); }
     .home-actions { margin-top: auto; padding-top: 14px; display: flex; flex-direction: column; gap: 10px; }
     .home-footer { text-align: center; font-size: 13px; color: var(--muted); }
     .author-header { display: flex; align-items: center; gap: 14px; }
@@ -158,10 +131,7 @@
       border: 1px solid var(--border); background: rgba(255,255,255,.025);
       border-radius: 16px; overflow: hidden;
     }
-    .plan-acc.accent-card {
-      border-color: rgba(143,176,255,.35);
-      background: rgba(143,176,255,.06);
-    }
+    .plan-acc.accent-card { border-color: rgba(143,176,255,.35); background: rgba(143,176,255,.06); }
     .plan-acc-btn {
       width: 100%; border: 0; background: transparent; color: var(--text); padding: 14px 16px;
       font-size: 15px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 10px;
@@ -170,9 +140,7 @@
     .plan-acc-btn:active { background: rgba(255,255,255,.05); }
     .plan-acc-chev { color: #8fb0ff; font-size: 18px; transition: transform .2s ease; flex-shrink: 0; }
     .plan-acc.open .plan-acc-chev { transform: rotate(90deg); }
-    .plan-acc-panel {
-      display: none; padding: 0 14px 14px; border-top: 1px solid rgba(255,255,255,.06);
-    }
+    .plan-acc-panel { display: none; padding: 0 14px 14px; border-top: 1px solid rgba(255,255,255,.06); }
     .plan-acc.open .plan-acc-panel { display: block; padding-top: 12px; }
     .plan-acc-panel p { margin: 0 0 10px; font-size: 14px; line-height: 1.5; color: #d7dae0; }
     .plan-acc-panel p:last-child { margin-bottom: 0; }
@@ -183,16 +151,8 @@
     .enemy-badge.small { background: rgba(255,193,7,.14); color: #ffd452; border: 1px solid rgba(255,193,7,.3); }
     .enemy-badge.big { background: rgba(255,99,99,.14); color: #ff8b8b; border: 1px solid rgba(255,99,99,.32); }
     .ready-btn {
-      align-self: center;
-      border: 0;
-      border-radius: 14px;
-      padding: 12px 28px;
-      font-size: 15px;
-      font-weight: 800;
-      background: var(--accent);
-      color: var(--bg);
-      cursor: pointer;
-      margin-top: 4px;
+      align-self: center; border: 0; border-radius: 14px; padding: 12px 28px;
+      font-size: 15px; font-weight: 800; background: var(--accent); color: var(--bg); cursor: pointer; margin-top: 4px;
     }
     .ready-btn:active { transform: scale(.97); }
     .stat-pill-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
@@ -249,16 +209,26 @@
     }
     .summary-tags { display: flex; flex-wrap: wrap; gap: 6px; }
     .tag { font-size: 12px; color: #d7dae0; background: rgba(255,255,255,.06); border: 1px solid var(--border); border-radius: 999px; padding: 5px 10px; }
-    .breakdown { border-left: 3px solid #8fb0ff; padding: 6px 0 6px 12px; font-size: 14px; line-height: 1.45; color: #d7dae0; }
+    .breakdown { border-left: 3px solid #8fb0ff; padding: 6px 0 6px 12px; font-size: 14px; line-height: 1.5; color: #d7dae0; }
+    .combo-hint { font-size: 12.5px; color: var(--muted); background: rgba(255,255,255,.025); border: 1px solid rgba(255,255,255,.07); border-radius: 12px; padding: 10px 12px; line-height: 1.45; }
     .user-why { font-size: 13px; color: var(--muted); background: rgba(255,255,255,.03); border-radius: 12px; padding: 10px 12px; }
     .main-btn {
       width: 100%; border: 0; border-radius: 18px; padding: 18px 16px;
       font-size: 18px; font-weight: 800; background: var(--accent); color: var(--bg); cursor: pointer;
     }
+    .main-btn.soft {
+      background: #1b202c;
+      color: #d7dce6;
+      border: 1px solid rgba(255,255,255,.16);
+      font-size: 16px;
+      font-weight: 700;
+      padding: 15px 16px;
+    }
+    .main-btn.soft:active { transform: scale(.98); background: #232938; }
     .reset-box { display: none; border: 1px solid rgba(255,255,255,.22); border-radius: 16px; padding: 16px; background: rgba(255,255,255,.04); }
     .reset-box.show { display: block; }
-    .timer { font-size: 40px; font-weight: 900; margin: 6px 0; }
-    .task { font-size: 15px; line-height: 1.45; margin-bottom: 12px; }
+    .timer { font-size: 40px; font-weight: 900; margin: 6px 0; font-variant-numeric: tabular-nums; }
+    .task { font-size: 15px; line-height: 1.5; margin-bottom: 12px; }
     .done-btn {
       width: 100%; border: 1px solid var(--border); background: #1f232b;
       color: var(--text); border-radius: 14px; padding: 14px; font-size: 15px; font-weight: 700; cursor: pointer;
@@ -320,6 +290,7 @@
       <div class="home-footer">🌊 Твой контроль в простых действиях · StopWave</div>
     </div>
   </section>
+
   <section class="screen" id="screenAbout">
     <button type="button" class="back-btn" data-back>← Назад</button>
     <div class="card">
@@ -350,12 +321,12 @@
       </div>
     </div>
   </section>
+
   <section class="screen" id="screenIntro">
     <button type="button" class="back-btn" data-back>← Назад</button>
     <div class="card">
       <div class="label">Шаг 1</div>
       <h2 class="intro-title">Узнай врага в лицо</h2>
-
       <div class="plan-acc open" data-acc>
         <button type="button" class="plan-acc-btn" aria-expanded="true">
           <span>🧠 Два «монстра»: физика и психология</span>
@@ -369,7 +340,7 @@
               <span>
                 <span class="enemy-badge small">1% проблемы</span><br>
                 <strong>Маленькое чудовище (Little Monster) — физическая тяга.</strong><br>
-                Это та самая «ломка», но Карр настаивал: она едва заметна. Он сравнивал её не с болью, а с лёгким чувством голода или «пустоты» в желудке. Физическая зависимость от никотина — это всего 1% проблемы. Никотин выводится из организма за несколько дней, и «маленькое чудовище» умирает само, если его не кормить.
+                Физическая зависимость от никотина — это всего 1% проблемы. Никотин выводится из организма за несколько дней, и «маленькое чудовище» умирает само, если его не кормить.
               </span>
             </li>
             <li>
@@ -377,172 +348,19 @@
               <span>
                 <span class="enemy-badge big">99% проблемы</span><br>
                 <strong>Большое чудовище (Big Monster) — психологическая зависимость.</strong><br>
-                Это 99% проблемы. Это «промывание мозгов», которое заставляет тебя верить, что сигарета (или электронка) даёт тебе что-то ценное: удовольствие, расслабление, поддержку, помощь в концентрации. Карр говорил, что это иллюзия, созданная самим никотином.
+                Это иллюзия, созданная самим никотином: будто затяжка даёт расслабление, фокус или опору.
               </span>
             </li>
           </ul>
         </div>
       </div>
-
-      <div class="plan-acc" data-acc>
-        <button type="button" class="plan-acc-btn" aria-expanded="false">
-          <span>🔄 Механизм ловушки: как это работает</span>
-          <span class="plan-acc-chev">›</span>
-        </button>
-        <div class="plan-acc-panel">
-          <p>Вот цикл, который Карр разбирал по косточкам:</p>
-          <ul class="intro-list">
-            <li><span>1️⃣</span><span><strong>Никотин создаёт пустоту.</strong> Когда уровень никотина в крови падает (через 30–60 минут после затяжки), ты начинаешь чувствовать лёгкий дискомфорт — то самое «чувство голода».</span></li>
-            <li><span>2️⃣</span><span><strong>Ты кормишь чудовище.</strong> Затяжка мгновенно (за 7 секунд) доставляет никотин, и дискомфорт проходит.</span></li>
-            <li><span>3️⃣</span><span><strong>Ты принимаешь облегчение за удовольствие.</strong> Это не удовольствие. Это снятие ломки, которую сам никотин и создал. Не-курильщик не чувствует этой «пустоты» и не нуждается в её «снятии».</span></li>
-            <li><span>4️⃣</span><span><strong>Ловушка затягивается.</strong> Каждая затяжка создаёт новую пустоту для следующей. Ты платишь деньги и здоровье, чтобы вернуться в нормальное состояние, в котором не-курильщик находится бесплатно всё время.</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="plan-acc" data-acc>
-        <button type="button" class="plan-acc-btn" aria-expanded="false">
-          <span>🎭 Иллюзия «помощи» и «удовольствия»</span>
-          <span class="plan-acc-chev">›</span>
-        </button>
-        <div class="plan-acc-panel">
-          <div class="quote-box">Карр настаивал: сигарета не даёт ничего. Она не снимает стресс, не расслабляет, не помогает сосредоточиться. Она лишь временно убирает дискомфорт, который сама же и вызвала. Все «плюсы» — это обман, «промывание мозгов», которому мы подвергаемся с детства.</div>
-        </div>
-      </div>
-
-      <div class="plan-acc" data-acc>
-        <button type="button" class="plan-acc-btn" aria-expanded="false">
-          <span>⚔️ «Тяни-толкай» в голове</span>
-          <span class="plan-acc-chev">›</span>
-        </button>
-        <div class="plan-acc-panel">
-          <p>Карр описывал состояние курильщика как постоянное внутреннее противостояние: одна часть говорит «это грязно, дорого, вредно», другая — «это мой друг, моё удовольствие, моя опора».</p>
-          <p>Но обе стороны — это страх: страх, что без никотина ты не справишься, не расслабишься, не получишь удовольствия. Этот конфликт истощает и заставляет закурить снова.</p>
-        </div>
-      </div>
-
-      <div class="plan-acc" data-acc>
-        <button type="button" class="plan-acc-btn" aria-expanded="false">
-          <span>🧱 Почему сила воли не работает</span>
-          <span class="plan-acc-chev">›</span>
-        </button>
-        <div class="plan-acc-panel">
-          <p>Карр объяснял: метод силы воли терпит неудачу, потому что он не убирает «большое чудовище». Ты продолжаешь верить, что жертвуешь чем-то ценным. Это ощущение потери и лишения и есть настоящая причина страданий, а не физическая ломка. Пока эта вера жива, ты будешь бороться с собой и проигрывать.</p>
-        </div>
-      </div>
-
-      <div class="plan-acc accent-card" data-acc>
-        <button type="button" class="plan-acc-btn" aria-expanded="false">
-          <span>💡 Суть выхода</span>
-          <span class="plan-acc-chev">›</span>
-        </button>
-        <div class="plan-acc-panel">
-          <div class="quote-box">Единственный способ — уничтожить «большое чудовище», то есть разоблачить иллюзию. Понять, что там пусто, что ты ничего не теряешь, а только освобождаешься. Когда это понимание становится полным, желание курить исчезает само, без борьбы и силы воли.</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="label">Шаг 2</div>
-      <h2 class="intro-title">Решение и среда</h2>
-      <p class="intro-text">Следуй по пунктам и уничтожай зависимость на корню.</p>
-
-      <div class="plan-acc" data-acc>
-        <button type="button" class="plan-acc-btn" aria-expanded="false">
-          <span>🔨 Точка невозврата с девайсами</span>
-          <span class="plan-acc-chev">›</span>
-        </button>
-        <div class="plan-acc-panel">
-          <p>Разберись со всеми курительными устройствами: сигаретами, электронками и под-системами.</p>
-          <p>Не прячь «на чёрный день» — разорви, сломай, уничтожь. Физическое действие закрепляет решение в голове сильнее любых мыслей.</p>
-        </div>
-      </div>
-
-      <div class="plan-acc" data-acc>
-        <button type="button" class="plan-acc-btn" aria-expanded="false">
-          <span>🧭 Новые тропинки вместо старых петель</span>
-          <span class="plan-acc-chev">›</span>
-        </button>
-        <div class="plan-acc-panel">
-          <p>Первое время меняй маршруты и привычки целиком: не ходи старыми тропинками, где обычно курил.</p>
-          <p>Прокладывай новые маршруты: вместо перекура — вкусный чай, перед тренировкой — что-то вкусное и сразу на разминку.</p>
-          <p>Пока идёшь по старым дорожкам, мозг ждёт привычный триггер; новые дороги ломают автопилот.</p>
-        </div>
-      </div>
-
-      <div class="plan-acc" data-acc>
-        <button type="button" class="plan-acc-btn" aria-expanded="false">
-          <span>📝 Листок антипамяти</span>
-          <span class="plan-acc-chev">›</span>
-        </button>
-        <div class="plan-acc-panel">
-          <p>Выпиши на листочек всё, что ненавидел в никотине, и держи его при себе.</p>
-          <p>У зависимости есть подлое свойство: со временем она стирает худшее и оставляет в памяти только «красивое». Этот лист — твой якорь трезвости.</p>
-        </div>
-      </div>
-
-      <div class="plan-acc" data-acc>
-        <button type="button" class="plan-acc-btn" aria-expanded="false">
-          <span>🌊 Счастливый некурящий с первых часов</span>
-          <span class="plan-acc-chev">›</span>
-        </button>
-        <div class="plan-acc-panel">
-          <p>Перестань смотреть на это как на «бросание» и жертву.</p>
-          <p>Когда видишь все уловки и просто отказываешься, кайф начинается сразу — с понимания, что ты больше не в ловушке.</p>
-        </div>
-      </div>
-
-      <div class="plan-acc accent-card" data-acc>
-        <button type="button" class="plan-acc-btn" aria-expanded="false">
-          <span>👀 Правда о курящих и некурящих</span>
-          <span class="plan-acc-chev">›</span>
-        </button>
-        <div class="plan-acc-panel">
-          <div class="quote-box">Перестань смотреть на курящих как на людей, которые наслаждаются. Они не получают удовольствие — они лишь убирают ломку от прошлого курения. На самом деле они очень сильно завидуют некурящим, но боятся выйти из системы, а ты уже нет.</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="label">Шаг 3</div>
-      <h2 class="intro-title">Закрепление: ты уже свободен</h2>
-
-      <div class="plan-acc" data-acc>
-        <button type="button" class="plan-acc-btn" aria-expanded="false">
-          <span>🧠 Эмоциональная тяга: напоминай себе, что там пусто</span>
-          <span class="plan-acc-chev">›</span>
-        </button>
-        <div class="plan-acc-panel">
-          <ul class="intro-list">
-            <li><span>•</span><span>Никотин не даёт ничего: ни расслабления, ни концентрации, ни поддержки.</span></li>
-            <li><span>•</span><span>Ты не борешься и не терпишь — ты не кормишь монстра.</span></li>
-            <li><span>•</span><span>Ты уже свободен — с момента решения. Не «станешь» — уже.</span></li>
-            <li><span>•</span><span>Когда приходит мысль «может, покурить?» — скажи: «Это монстр. Он просит внимание. Я не кормлю. Там пусто. Я проверял.»</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="plan-acc accent-card" data-acc>
-        <button type="button" class="plan-acc-btn" aria-expanded="false">
-          <span>🌊 Физическая тяга — это волна. Приложение помогает её пройти</span>
-          <span class="plan-acc-chev">›</span>
-        </button>
-        <div class="plan-acc-panel">
-          <ul class="intro-list">
-            <li><span>•</span><span>Тяга — это волна: накатывает → держится 2–5 минут → уходит. Ты не борешься — ты даёшь ей пройти.</span></li>
-            <li><span>•</span><span>Когда накрыло — открой приложение: оно проведёт тебя через волну (дыхание, вода, точка, переключение).</span></li>
-            <li><span>•</span><span>Не обдумывай. Не копай. Не проверяй. Просто делай то, что говорит приложение — и волна уйдёт.</span></li>
-          </ul>
-        </div>
-      </div>
-
       <button type="button" class="ready-btn" id="readyBtn">Я готов</button>
     </div>
   </section>
   <section class="screen" id="screenCrave">
     <div class="row-top">
       <button type="button" class="back-btn" data-back>← Назад</button>
-      <button type="button" class="ghost-btn" id="skipQuizBtn">Сразу 15 сек</button>
+      <button type="button" class="ghost-btn" id="skipQuizBtn">Сразу 60 сек</button>
     </div>
     <div class="top">
       <div><div class="label">Сбито волн</div><div class="num" id="wavesCount">0</div></div>
@@ -571,7 +389,7 @@
       </div>
       <div id="whyBox" style="display:none; flex-direction:column; gap:10px;">
         <input type="text" class="why-input" id="whyInput" maxlength="160" placeholder="Например: представил кайф от нового картриджа..." />
-        <button type="button" class="main-btn" id="whyNextBtn">Показать разбор и добить волну →</button>
+        <button type="button" class="main-btn soft" id="whyNextBtn">Далее</button>
       </div>
     </div>
     <div class="card" id="actionCard" style="display:none;">
@@ -582,10 +400,11 @@
       <div class="summary-tags" id="summaryTags"></div>
       <div class="user-why" id="userWhyBox" style="display:none;"></div>
       <div class="breakdown" id="breakdownBox"></div>
-      <button type="button" class="main-btn" id="hitBtn">ДОБИТЬ ВОЛНУ · СБРОС 15 СЕК</button>
+      <div class="combo-hint" id="comboHintBox"></div>
+      <button type="button" class="main-btn soft" id="hitBtn">60 секунд</button>
       <div class="reset-box" id="resetBox">
         <div class="label">Запятая без пара</div>
-        <div class="timer" id="timer">15</div>
+        <div class="timer" id="timer">60</div>
         <div class="task" id="taskText"></div>
         <button type="button" class="done-btn" id="doneBtn">Отпустило (+1 волна)</button>
       </div>
@@ -605,9 +424,10 @@
     </div>
     <div class="card">
       <div class="label">Последние волны</div>
-      <div class="log" id="logText">Пока пусто. Пройди быстрый выбор или нажми «Сразу 15 сек».</div>
+      <div class="log" id="logText">Пока пусто. Пройди быстрый выбор или нажми «Сразу 60 сек».</div>
     </div>
   </section>
+
   <script>
     const SUPPORT_URL = new URL("./support.html", window.location.href).href;
     const ADMIN_URL = "https://t.me/Skarr_wer";
@@ -629,6 +449,7 @@
         if (type === "notify") tg.HapticFeedback.notificationOccurred?.(style || "success");
       } catch (_) {}
     }
+
     const screens = {
       home: document.getElementById("screenHome"), about: document.getElementById("screenAbout"),
       intro: document.getElementById("screenIntro"), crave: document.getElementById("screenCrave")
@@ -656,53 +477,29 @@
       const rawStreak = localStorage.getItem(STREAK_KEY);
       if (rawStreak) {
         const parsed = JSON.parse(rawStreak);
-        streak = {
-          active: Boolean(parsed.active && parsed.startTs),
-          attempt: Math.max(1, Number(parsed.attempt) || 1),
-          startTs: parsed.startTs ? Number(parsed.startTs) : null
-        };
+        streak = { active: Boolean(parsed.active && parsed.startTs), attempt: Math.max(1, Number(parsed.attempt) || 1), startTs: parsed.startTs ? Number(parsed.startTs) : null };
       }
     } catch (_) {}
-
-    const streakCard = document.getElementById("streakCard");
-    const streakAttemptEl = document.getElementById("streakAttempt");
-    const streakDaysEl = document.getElementById("streakDays");
-    const streakClockEl = document.getElementById("streakClock");
-    const streakDateEl = document.getElementById("streakDate");
-    const streakStageEl = document.getElementById("streakStage");
-    const streakNoteEl = document.getElementById("streakNote");
-
+    const streakCard = document.getElementById("streakCard"), streakAttemptEl = document.getElementById("streakAttempt");
+    const streakDaysEl = document.getElementById("streakDays"), streakClockEl = document.getElementById("streakClock");
+    const streakDateEl = document.getElementById("streakDate"), streakStageEl = document.getElementById("streakStage"), streakNoteEl = document.getElementById("streakNote");
     function pad2(n) { return String(n).padStart(2, "0"); }
-    function saveStreak() {
-      try { localStorage.setItem(STREAK_KEY, JSON.stringify(streak)); } catch (_) {}
-    }
+    function saveStreak() { try { localStorage.setItem(STREAK_KEY, JSON.stringify(streak)); } catch (_) {} }
     function renderStreak() {
-      if (!streak.active || !streak.startTs) {
-        streakCard.classList.remove("active");
-        return;
-      }
+      if (!streak.active || !streak.startTs) { streakCard.classList.remove("active"); return; }
       streakCard.classList.add("active");
       const elapsedSec = Math.max(0, Math.floor((Date.now() - streak.startTs) / 1000));
       const days = Math.floor(elapsedSec / 86400);
       const hours = Math.floor((elapsedSec % 86400) / 3600);
       const mins = Math.floor((elapsedSec % 3600) / 60);
       const secs = elapsedSec % 60;
-
       streakAttemptEl.textContent = `Попытка №${streak.attempt}`;
       streakDaysEl.textContent = `Держится ${days} дн.`;
       streakClockEl.textContent = `${pad2(days * 24 + hours)}:${pad2(mins)}:${pad2(secs)}`;
       streakDateEl.textContent = new Date().toLocaleDateString("ru-RU", { day: "2-digit", month: "long", year: "numeric" });
-
-      if (days < 3) {
-        streakStageEl.textContent = "Пик: 1–3 дня";
-        streakNoteEl.textContent = "Первые 3 дня самые сложные — организм выводит остатки и проверяет старые привычки.";
-      } else if (days < 14) {
-        streakStageEl.textContent = "Режим перестройки";
-        streakNoteEl.textContent = "Тело перестраивается: дофамин и сон выравниваются, главное — не верить разовым торгам.";
-      } else {
-        streakStageEl.textContent = "Закрепление";
-        streakNoteEl.textContent = "Основной шторм позади — держи новые тропинки и не проверяй себя «одной затяжкой».";
-      }
+      if (days < 3) { streakStageEl.textContent = "Пик: 1–3 дня"; streakNoteEl.textContent = "Первые 3 дня самые сложные — организм выводит остатки и проверяет старые привычки."; }
+      else if (days < 14) { streakStageEl.textContent = "Режим перестройки"; streakNoteEl.textContent = "Тело перестраивается: дофамин и сон выравниваются, главное — не верить разовым торгам."; }
+      else { streakStageEl.textContent = "Закрепление"; streakNoteEl.textContent = "Основной шторм позади — держи новые тропинки и не проверяй себя «одной затяжкой»."; }
     }
     setInterval(renderStreak, 1000);
 
@@ -711,25 +508,26 @@
       { label: "Пик проседает", pct: 46 }, { label: "Остатки импульса · добиваем", pct: 24 }
     ];
     const MOOD_DETAILS = {
-      kurazh: { title: "😄 Кураж", desc: "Веселье, подъём и предвкушение. Хорошие новости, туса, азарт и желание закрепить момент." },
-      razdrazhenie: { title: "🔥 Раздражение", desc: "Злость, тильт и стресс. Не клеятся дела на работе или учёбе, срываются планы или бесит человек." },
-      istoschenie: { title: "🪫 Истощение", desc: "Разбитость и выжатая батарейка. Недосып и усталость, когда нет сил думать и тянет на автомате." },
-      toska: { title: "😔 Тоска", desc: "Грусть, пустота и откат. Одиночество, подавленность или ощущение, что внутри глухо." },
-      mandrazh: { title: "😬 Мандраж", desc: "Тревога и напряжение. Перед экзаменом, созвоном, важным разговором или неизвестностью." },
-      skuka: { title: "😐 Скука", desc: "Ровный фон и пауза. Нечем занять руки, срабатывает привычный ритуал." },
-      vina: { title: "🥀 Вина", desc: "Стыд и самокопание. После косяка, прокрастинации или срыва." },
-      peregruz: { title: "🤯 Перегруз", desc: "Слишком много шума, задач и вкладок за раз. Мозг просит стоп-кран." }
+      kurazh: { title: "😄 Кураж", desc: "Подъём и азарт. Мозг хочет «закрепить» момент, но затяжка не добавит кайфа — только собьёт ритм." },
+      razdrazhenie: { title: "🔥 Раздражение", desc: "Злость и тильт. Никотин не убирает причину — он лишь на пару минут глушит сигнал, а потом возвращает его с процентами." },
+      istoschenie: { title: "🪫 Истощение", desc: "Выжатая батарейка. Нужен сон, вода и пауза, а не спазм сосудов от никотина." },
+      toska: { title: "😔 Тоска", desc: "Пустота и откат. Затяжка не лечит фон — после неё обычно становится ещё суше и глуше." },
+      mandrazh: { title: "😬 Мандраж", desc: "Тревога и напряжение. Никотин разгоняет пульс, а не успокаивает — лучше сработать выдохом." },
+      skuka: { title: "😐 Скука", desc: "Нечем занять руки и внимание. Сработала старая привычка «заполнить пустоту»." },
+      vina: { title: "🥀 Вина", desc: "Стыд и самокопание. Новый срыв не исправит прошлый — только усилит петлю." },
+      peregruz: { title: "🤯 Перегруз", desc: "Слишком много шума и задач. Нужен стоп-кран без допинга." }
     };
     const CONTEXT_DETAILS = {
-      fantasy: { title: "💭 Фантазия", desc: "Мозг прокрутил «идеальный» кадр с затяжкой заранее. Это иллюзия аванса — за ней нет реального плюса." },
-      alcohol: { title: "🍻 Алкоголь", desc: "Градус снизил тормоза и включил старый автопилот. Затяжка не сделает вечер лучше, а только собьёт ритм." },
+      fantasy: { title: "💭 Фантазия", desc: "Мозг прокрутил «идеальный» кадр заранее. Это иллюзия аванса — за ней нет реального плюса." },
+      alcohol: { title: "🍻 Алкоголь", desc: "Градус снизил тормоза и включил автопилот. В паре с алкоголем тяга орёт громче обычного." },
       after_meal: { title: "🍽️ Еда", desc: "Привычка ставить точку после еды или кофе никотином. Через пару минут фон выровняется сам." },
-      others: { title: "👀 Увидел", desc: "Чужой дым, пар или движение сработали как зеркало. Это не твоя потребность, а внешний сигнал." },
+      others: { title: "👀 Увидел", desc: "Чужой дым или пар сработали как зеркало. Это внешний сигнал, а не твоя реальная нужда." },
       pause: { title: "⏸️ Пауза", desc: "Появилось пустое окно между делами, и рука потянулась к старому заполнителю." },
-      conflict: { title: "🔥 Конфликт", desc: "Внешний удар или спор подбросили адреналин. Никотин не решит ситуацию, а лишь добавит откат." },
-      feed: { title: "📱 Лента", desc: "Контент или залипание зацепили знакомый образ. Смени экран или оторви взгляд на 15 секунд." },
+      conflict: { title: "🔥 Конфликт", desc: "Внешний удар подбросил адреналин. Никотин не решит конфликт, а лишь добавит откат." },
+      feed: { title: "📱 Лента", desc: "Контент зацепил знакомый образ. Смени экран или оторви взгляд на 15 секунд." },
       bargain: { title: "🛒 Торг", desc: "Мысль «один раз проверю себя» — главный крючок монстра. Любая затяжка возвращает цикл на старт." }
     };
+
     const STEPS = [
       {
         key: "location", counter: "Шаг 1 из 4 · Локация", question: "Где ты сейчас?",
@@ -763,40 +561,71 @@
       },
       { key: "why", counter: "Шаг 4 из 4 · Честный вопрос", question: "Почему ты сейчас хочешь покурить?", hint: "Напиши одну короткую строку самому себе.", isInput: true }
     ];
-    const BREAKDOWNS = {
-      fantasy: CONTEXT_DETAILS.fantasy.desc,
-      alcohol: CONTEXT_DETAILS.alcohol.desc,
-      after_meal: CONTEXT_DETAILS.after_meal.desc,
-      others: CONTEXT_DETAILS.others.desc,
-      pause: CONTEXT_DETAILS.pause.desc,
-      conflict: CONTEXT_DETAILS.conflict.desc,
-      feed: CONTEXT_DETAILS.feed.desc,
-      bargain: CONTEXT_DETAILS.bargain.desc
+
+    const COMBO_BREAKDOWNS = {
+      "study|mandrazh|pause": "Перед контрольной или сдачей мозг ищет «быстрый якорь», но никотин только ускоряет сердцебиение. Сними напряжение телом, а не паром.",
+      "study|peregruz|feed": "Перегруз от вкладок + лента создают шум. Тебе нужна не затяжка, а сенсорная тишина на минуту.",
+      "work|razdrazhenie|conflict": "Рабочий тильт + конфликт бьют в адреналин. Если закуришь, вернёшься к задаче с тяжёлой головой и тем же раздражением.",
+      "work|istoschenie|pause": "На уставшем фоне срабатывает автопилот «надо перезагрузиться». Реальный сброс — вода, плечи и 60 секунд без экрана.",
+      "home|skuka|after_meal": "Дома после еды срабатывает чистый ритуал завершения. Через пару минут без подпитки желудок и голова выровняются сами.",
+      "home|toska|fantasy": "Вечерняя пустота рисует «тёплый кадр», но это обман памяти. Затяжка не уберёт одиночество — только добавит запах и откат.",
+      "workout_zone|kurazh|bargain": "После тренировки дофамин уже есть — торг «один раз можно» просто пытается украсть чистый результат.",
+      "walk|razdrazhenie|others": "На улице чужой дым бьёт в глаза и нос, а злость добавляет масла. Смени темп шага и уйди с линии дыма.",
+      "road|skuka|feed": "В дороге мозгу не хватает смены стимулов, поэтому он тянется к старому триггеру. Переключи звук и зафиксируй взгляд на горизонте.",
+      "rest_alc|kurazh|alcohol": "Классическая связка «алкоголь + кураж»: тормоза сняты, мозг требует продолжения. Перебей жажду водой и удержи паузу 60 секунд.",
+      "rest_alc|vina|bargain": "После алкоголя часто включается торг «всё равно уже расслабился». Не превращай вечер в двойной откат.",
+      "rest_sober|toska|pause": "Тихий отдых без алкоголя обнажает эмоции. Не глуши их никотином — дай волне пройти за минуту."
     };
-    const EXERCISES = {
-      study: ["Переключи взгляд с экрана на дальнюю точку на 15 сек и сделай 3 медленных выдоха.", "Покрути кисти, расправь плечи и запиши в заметку одно слово.", "Глоток воды + счёт от 100 назад с шагом 7."],
-      work: ["Сожми кулаки на 5 сек, разожми и выдохни со сбросом плеч.", "Смени хват/позу на 15 сек и проверь, не зажал ли челюсти.", "Короткий взгляд вдаль + 3 глубоких вдоха носом."],
-      home: ["Умойся холодной водой, открой окно на 15 сек и назови 3 вещи для кайфа сегодня.", "15 приседаний и вопрос: «Какой смысл в чужом картридже?».", "Налей холодной воды или чая и выпей без телефона."],
-      workout_zone: ["Вспомни, как никотин режет дыхалку — слей импульс в разминку или восстановление.", "Глоток воды, встряхни руки и держи фокус на теле.", "3 глубоких вдоха носом и плавный выдох."],
-      walk: ["Ускорь шаг на 15 сек и обойди точку курильщиков.", "Найди глазами 3 детали нового цвета на улице.", "Дыши только носом с удлинённым выдохом."],
-      road: ["Надень наушники или смени трек, зафиксируй взгляд на горизонте на 15 сек.", "Разомни шею и плечи без резких рывков.", "4 цикла: вдох 4 сек, выдох 6 сек."],
-      rest_alc: ["Возьми стакан воды или лимонада и не выходи с компанией к дыму.", "Отойди на 15 сек и проверь: нужен пар или просто градус?", "Скажи себе: «Сначала досмотрю, потом решу»."],
-      rest_sober: ["Сделай 5 длинных выдохов и проверь: устал или просто скучно.", "Потянись всем телом на 15 сек и закрой глаза на 3 вдоха.", "Включи другой трек или ролик без привязки к пару."]
-    };
+
+    const EXERCISES_60 = [
+      "60 сек «физиологический вздох»: два коротких вдоха носом подряд и очень медленный выдох ртом (повтори 6–8 раз). Опускай плечи на каждом выдохе.",
+      "60 сек холодный сброс: умойся ледяной водой или подержи запястья под холодной струёй, затем выпей стакан воды маленькими глотками без телефона.",
+      "60 сек «якорь зрения»: найди глазами 5 предметов, 4 тактильных ощущения, 3 звука, 2 запаха и 1 вкус — это выбивает мозг из никотинового кино.",
+      "60 сек изометрия рук: сцепи ладони перед грудью и дави друг на друга 10 сек, 5 сек сброс — так 4 круга. Снимает мышечный зуд «занять руки».",
+      "60 сек дыхание 4–6: вдох носом на 4 сек, плавный выдох на 6–7 сек. Счёт держит префронтальную кору включённой и гасит импульс.",
+      "60 сек смена точки: отойди от текущего места/окна, расправь грудную клетку, сделай 10 медленных приседаний или наклонов и проверь челюсти.",
+      "60 сек «анти-торг»: вслух или в голове скажи: «Если я закурю сейчас, через 10 минут я буду в той же точке, только минус попытка». Додыши до 0.",
+      "60 сек шейный сброс: медленные повороты головы влево/вправо, круги плечами назад и 3 глубоких вдоха носом с расслаблением языка от нёба.",
+      "60 сек холодный глоток + счёт: медленно выпей воду и считай от 100 назад по 7 (100, 93, 86...), пока таймер не дойдёт до нуля.",
+      "60 сек разгрузка челюсти: разомкни зубы, опусти язык, сделай 5 «ха»-выдохов и встряхни кисти, как будто стряхиваешь воду.",
+      "60 сек фокус на горизонт: посмотри на самую дальнюю точку за окном/улицей, не моргая 10 сек, затем моргни и сделай длинный выдох.",
+      "60 сек быстрый шаг/марш: шагай на месте или по коридору с активным махом рук, синхронизируя шаг с ровным дыханием."
+    ];
+
     const picks = { location: null, mood: null, context: null, why: "" };
     let currentStep = 0, intervalId = null, exerciseCursor = 0;
+
     const quizCard = document.getElementById("quizCard"), actionCard = document.getElementById("actionCard");
     const choicesBox = document.getElementById("choicesBox"), holdTip = document.getElementById("holdTip");
     const moodTooltip = document.getElementById("moodTooltip"), moodTooltipTitle = document.getElementById("moodTooltipTitle");
     const moodTooltipBody = document.getElementById("moodTooltipBody"), whyBox = document.getElementById("whyBox");
     const whyInput = document.getElementById("whyInput"), summaryTags = document.getElementById("summaryTags");
     const userWhyBox = document.getElementById("userWhyBox"), breakdownBox = document.getElementById("breakdownBox");
+    const comboHintBox = document.getElementById("comboHintBox");
     const resetBox = document.getElementById("resetBox"), resultModal = document.getElementById("resultModal");
     const timerEl = document.getElementById("timer"), taskEl = document.getElementById("taskText");
     const waveStageLabel = document.getElementById("waveStageLabel"), wavePercentLabel = document.getElementById("wavePercentLabel");
     const waveBarFill = document.getElementById("waveBarFill");
+
     function hideMoodTooltip() { moodTooltip.classList.remove("show"); }
-    function nextExerciseText() { const pool = EXERCISES[picks.location] || EXERCISES.home; return pool[exerciseCursor++ % pool.length]; }
+
+    function pickComboBreakdown() {
+      const key = `${picks.location || "home"}|${picks.mood || "skuka"}|${picks.context || "fantasy"}`;
+      if (COMBO_BREAKDOWNS[key]) return COMBO_BREAKDOWNS[key];
+      const moodNote = MOOD_DETAILS[picks.mood]?.desc || "";
+      const ctxNote = CONTEXT_DETAILS[picks.context]?.desc || "";
+      const locLabel = STEPS[0].options.find(o => o.value === picks.location)?.label || "текущей точке";
+      return `Комбо «${locLabel}»: ${ctxNote} ${moodNote}`.trim();
+    }
+
+    function pickComboExercise() {
+      const seedStr = `${picks.location || ""}:${picks.mood || ""}:${picks.context || ""}:${exerciseCursor}`;
+      let hash = 0;
+      for (let i = 0; i < seedStr.length; i++) hash = (hash * 31 + seedStr.charCodeAt(i)) >>> 0;
+      exerciseCursor += 1;
+      return EXERCISES_60[hash % EXERCISES_60.length];
+    }
+
     function renderStep() {
       hideMoodTooltip();
       const step = STEPS[currentStep], wave = WAVE_STAGES[currentStep] || WAVE_STAGES[0];
@@ -809,13 +638,17 @@
         const pill = document.getElementById(`pill${i}`);
         pill.className = "step-pill" + (i < currentStep ? " done" : i === currentStep ? " active" : "");
       });
-      if (step.isInput) { choicesBox.style.display = "none"; whyBox.style.display = "flex"; whyInput.value = picks.why || ""; }
-      else {
+      if (step.isInput) {
+        choicesBox.style.display = "none"; whyBox.style.display = "flex"; whyInput.value = picks.why || "";
+      } else {
         whyBox.style.display = "none"; choicesBox.style.display = step.grid2 ? "grid" : "flex";
         choicesBox.classList.toggle("grid-2", Boolean(step.grid2)); choicesBox.scrollTop = 0;
-        choicesBox.innerHTML = step.options.map((opt) => `<button type="button" class="choice-btn" data-step-key="${step.key}" data-val="${opt.value}"><span>${opt.icon} ${opt.label}</span>${step.grid2 ? "" : "<span>→</span>"}</button>`).join("");
+        choicesBox.innerHTML = step.options.map((opt) =>
+          `<button type="button" class="choice-btn" data-step-key="${step.key}" data-val="${opt.value}"><span>${opt.icon} ${opt.label}</span>${step.grid2 ? "" : "<span>→</span>"}</button>`
+        ).join("");
       }
     }
+
     function showProtocol() {
       const locLabel = STEPS[0].options.find(o => o.value === picks.location)?.label || "Быстрый режим";
       const moodLabel = STEPS[1].options.find(o => o.value === picks.mood)?.label || "Любое состояние";
@@ -823,15 +656,19 @@
       summaryTags.innerHTML = [locLabel, moodLabel, ctxLabel].map(t => `<span class="tag">${t}</span>`).join("");
       if (picks.why && picks.why.trim()) { userWhyBox.style.display = "block"; userWhyBox.textContent = `Твой ответ: «${picks.why.trim()}»`; }
       else userWhyBox.style.display = "none";
-      breakdownBox.textContent = BREAKDOWNS[picks.context] || BREAKDOWNS.fantasy;
-      taskEl.textContent = nextExerciseText(); resultModal.classList.remove("show");
+      breakdownBox.textContent = pickComboBreakdown();
+      comboHintBox.textContent = `Подбор упражнения: ${pickComboExercise()}`;
+      taskEl.textContent = pickComboExercise();
+      resultModal.classList.remove("show");
       quizCard.style.display = "none"; actionCard.style.display = "flex";
     }
+
     function resetQuiz() {
       clearInterval(intervalId); resetBox.classList.remove("show"); resultModal.classList.remove("show"); hideMoodTooltip();
       currentStep = 0; picks.location = null; picks.mood = null; picks.context = null; picks.why = "";
       actionCard.style.display = "none"; quizCard.style.display = "flex"; renderStep();
     }
+
     const KEY = "comma_state_v10";
     let state = { waves: 0, triggers: {}, logs: [], startTs: Date.now() };
     try {
@@ -843,9 +680,10 @@
       wavesEl.textContent = state.waves;
       const entries = Object.entries(state.triggers).sort((a,b) => b[1] - a[1]);
       topTriggerEl.textContent = entries.length ? `${entries[0][0]} (${entries[0][1]})` : "—";
-      logEl.innerHTML = state.logs.length ? state.logs.slice(0, 5).map(item => `• ${item}`).join("<br>") : "Пока пусто. Пройди быстрый выбор или нажми «Сразу 15 сек».";
+      logEl.innerHTML = state.logs.length ? state.logs.slice(0, 5).map(item => `• ${item}`).join("<br>") : "Пока пусто. Пройди быстрый выбор или нажми «Сразу 60 сек».";
       try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {}
     }
+
     function showResultModal() {
       const baseTs = streak.active && streak.startTs ? streak.startTs : state.startTs;
       const days = Math.max(0, Math.floor((Date.now() - baseTs) / 86400000));
@@ -856,11 +694,21 @@
       document.getElementById("resultNote").textContent = days < 3 ? "Самый резкий этап обычно в первые 72 часа." : "Физический пик позади, дальше главное — не попадаться на чужие сценарии.";
       resultModal.classList.add("show");
     }
+
     function startTimer() {
       clearInterval(intervalId); resultModal.classList.remove("show");
-      let sec = 15; timerEl.textContent = sec; taskEl.textContent = nextExerciseText(); resetBox.classList.add("show"); haptic("impact", "medium");
-      intervalId = setInterval(() => { sec -= 1; timerEl.textContent = Math.max(0, sec); if (sec <= 0) clearInterval(intervalId); }, 1000);
+      let sec = 60;
+      timerEl.textContent = sec;
+      taskEl.textContent = pickComboExercise();
+      resetBox.classList.add("show");
+      haptic("impact", "medium");
+      intervalId = setInterval(() => {
+        sec -= 1;
+        timerEl.textContent = Math.max(0, sec);
+        if (sec <= 0) clearInterval(intervalId);
+      }, 1000);
     }
+
     function onTap(el, h) { if (el) el.addEventListener("click", h); }
     onTap(document.getElementById("goIntro"), () => showScreen("intro"));
     onTap(document.getElementById("goAbout"), () => showScreen("about"));
@@ -868,20 +716,17 @@
     onTap(document.getElementById("readyBtn"), () => {
       if (streak.active && streak.startTs) streak.attempt += 1;
       else streak.attempt = 1;
-      streak.active = true;
-      streak.startTs = Date.now();
-      state.startTs = streak.startTs;
-      saveStreak();
-      renderStats();
-      renderStreak();
-      haptic("notify", "success");
-      showScreen("home");
+      streak.active = true; streak.startTs = Date.now(); state.startTs = streak.startTs;
+      saveStreak(); renderStats(); renderStreak(); haptic("notify", "success"); showScreen("home");
     });
     document.querySelectorAll("[data-back]").forEach(btn => onTap(btn, () => showScreen("home")));
     onTap(document.getElementById("moodTooltipClose"), hideMoodTooltip);
     onTap(document.getElementById("restartQuizBtn"), () => { resetQuiz(); haptic("select"); });
     onTap(document.getElementById("whyNextBtn"), () => { picks.why = whyInput.value || ""; haptic("select"); showProtocol(); });
-    onTap(document.getElementById("skipQuizBtn"), () => { picks.location = "home"; picks.mood = "skuka"; picks.context = "fantasy"; picks.why = ""; showProtocol(); startTimer(); });
+    onTap(document.getElementById("skipQuizBtn"), () => {
+      picks.location = "home"; picks.mood = "skuka"; picks.context = "fantasy"; picks.why = "";
+      showProtocol(); startTimer();
+    });
     onTap(document.getElementById("hitBtn"), startTimer);
     onTap(document.getElementById("closeResultBtn"), () => resultModal.classList.remove("show"));
     onTap(document.getElementById("doneBtn"), () => {
@@ -892,6 +737,7 @@
       state.logs.unshift(`${time} · ${ctxLabel}${picks.why.trim() ? ` — «${picks.why.trim()}»` : ""}`);
       haptic("notify", "success"); renderStats(); showResultModal();
     });
+
     let holdTimer = null, longPressTriggered = false, activeChoice = null;
     function clearHold() { clearTimeout(holdTimer); holdTimer = null; if (activeChoice) activeChoice.classList.remove("holding"); activeChoice = null; }
     function getHoldDetails(stepKey, val) {
@@ -920,6 +766,7 @@
       if ((stepKey === "mood" || stepKey === "context") && longPressTriggered) { longPressTriggered = false; return; }
       picks[stepKey] = choice.dataset.val; haptic("select"); currentStep += 1; renderStep();
     });
+
     renderStep(); renderStats(); renderStreak();
   </script>
 </body>
