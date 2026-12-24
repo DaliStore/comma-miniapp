@@ -560,7 +560,7 @@
       <div class="label" id="stepCounter">Шаг 1 из 4 · Локация</div>
       <h2 class="step-title" id="stepQuestion">Где ты сейчас?</h2>
       <p class="step-sub" id="stepHint">Выбери одну точку — подберу упражнение под место.</p>
-      <div class="hold-tip" id="holdTip" style="display:none;">Зажми эмоцию на 0.5 сек, чтобы прочитать разбор ситуаций. Обычный тап выбирает состояние.</div>
+      <div class="hold-tip" id="holdTip" style="display:none;">Зажми вариант на 0.5 сек, чтобы прочитать разбор. Обычный тап выбирает вариант.</div>
       <div class="choices grid-2" id="choicesBox"></div>
       <div class="mood-tooltip" id="moodTooltip">
         <div class="mood-tooltip-head">
@@ -720,6 +720,16 @@
       vina: { title: "🥀 Вина", desc: "Стыд и самокопание. После косяка, прокрастинации или срыва." },
       peregruz: { title: "🤯 Перегруз", desc: "Слишком много шума, задач и вкладок за раз. Мозг просит стоп-кран." }
     };
+    const CONTEXT_DETAILS = {
+      fantasy: { title: "💭 Фантазия", desc: "Мозг прокрутил «идеальный» кадр с затяжкой заранее. Это иллюзия аванса — за ней нет реального плюса." },
+      alcohol: { title: "🍻 Алкоголь", desc: "Градус снизил тормоза и включил старый автопилот. Затяжка не сделает вечер лучше, а только собьёт ритм." },
+      after_meal: { title: "🍽️ Еда", desc: "Привычка ставить точку после еды или кофе никотином. Через пару минут фон выровняется сам." },
+      others: { title: "👀 Увидел", desc: "Чужой дым, пар или движение сработали как зеркало. Это не твоя потребность, а внешний сигнал." },
+      pause: { title: "⏸️ Пауза", desc: "Появилось пустое окно между делами, и рука потянулась к старому заполнителю." },
+      conflict: { title: "🔥 Конфликт", desc: "Внешний удар или спор подбросили адреналин. Никотин не решит ситуацию, а лишь добавит откат." },
+      feed: { title: "📱 Лента", desc: "Контент или залипание зацепили знакомый образ. Смени экран или оторви взгляд на 15 секунд." },
+      bargain: { title: "🛒 Торг", desc: "Мысль «один раз проверю себя» — главный крючок монстра. Любая затяжка возвращает цикл на старт." }
+    };
     const STEPS = [
       {
         key: "location", counter: "Шаг 1 из 4 · Локация", question: "Где ты сейчас?",
@@ -742,19 +752,26 @@
         ]
       },
       {
-        key: "context", counter: "Шаг 3 из 4 · Ситуация", question: "Что именно запустило мысль?", hint: "Выбери главный фон.",
+        key: "context", counter: "Шаг 3 из 4 · Ситуация", question: "Что именно запустило мысль?",
+        hint: "Выбери один триггер — зажатие покажет разбор.", grid2: true, longPressInfo: true,
         options: [
-          { value: "fantasy", label: "Представил кайф / выход с другом", icon: "💭" }, { value: "alcohol", label: "Алкоголь / туса / расслабон", icon: "🍻" },
-          { value: "after_meal", label: "После еды / кофе / чая", icon: "🍽️" }, { value: "others", label: "Увидел у других / переход", icon: "👀" }
+          { value: "fantasy", label: "Фантазия", icon: "💭" }, { value: "alcohol", label: "Алкоголь", icon: "🍻" },
+          { value: "after_meal", label: "Еда", icon: "🍽️" }, { value: "others", label: "Увидел", icon: "👀" },
+          { value: "pause", label: "Пауза", icon: "⏸️" }, { value: "conflict", label: "Конфликт", icon: "🔥" },
+          { value: "feed", label: "Лента", icon: "📱" }, { value: "bargain", label: "Торг", icon: "🛒" }
         ]
       },
       { key: "why", counter: "Шаг 4 из 4 · Честный вопрос", question: "Почему ты сейчас хочешь покурить?", hint: "Напиши одну короткую строку самому себе.", isInput: true }
     ];
     const BREAKDOWNS = {
-      fantasy: "Иллюзия аванса: мозг прокрутил «кайф» заранее, но никотин не добавляет ресурса — он лишь гасит свой же зуд отмены.",
-      alcohol: "Связка «градус → привычный ритуал». Алкоголь усиливает импульс, но затяжка не сделает вечер лучше.",
-      after_meal: "Привычка ставить точку после еды затяжкой. Через пару минут фон выровняется сам без подпитки.",
-      others: "Зеркальный триггер: чужой жест сработал как сигнал, но реальной нужды в паре нет."
+      fantasy: CONTEXT_DETAILS.fantasy.desc,
+      alcohol: CONTEXT_DETAILS.alcohol.desc,
+      after_meal: CONTEXT_DETAILS.after_meal.desc,
+      others: CONTEXT_DETAILS.others.desc,
+      pause: CONTEXT_DETAILS.pause.desc,
+      conflict: CONTEXT_DETAILS.conflict.desc,
+      feed: CONTEXT_DETAILS.feed.desc,
+      bargain: CONTEXT_DETAILS.bargain.desc
     };
     const EXERCISES = {
       study: ["Переключи взгляд с экрана на дальнюю точку на 15 сек и сделай 3 медленных выдоха.", "Покрути кисти, расправь плечи и запиши в заметку одно слово.", "Глоток воды + счёт от 100 назад с шагом 7."],
@@ -869,7 +886,7 @@
     onTap(document.getElementById("closeResultBtn"), () => resultModal.classList.remove("show"));
     onTap(document.getElementById("doneBtn"), () => {
       clearInterval(intervalId); resetBox.classList.remove("show");
-      const ctxLabel = STEPS[2].options.find(o => o.value === picks.context)?.label || "Представил кайф";
+      const ctxLabel = STEPS[2].options.find(o => o.value === picks.context)?.label || "Фантазия";
       state.waves += 1; state.triggers[ctxLabel] = (state.triggers[ctxLabel] || 0) + 1;
       const time = new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
       state.logs.unshift(`${time} · ${ctxLabel}${picks.why.trim() ? ` — «${picks.why.trim()}»` : ""}`);
@@ -877,24 +894,31 @@
     });
     let holdTimer = null, longPressTriggered = false, activeChoice = null;
     function clearHold() { clearTimeout(holdTimer); holdTimer = null; if (activeChoice) activeChoice.classList.remove("holding"); activeChoice = null; }
+    function getHoldDetails(stepKey, val) {
+      if (stepKey === "mood") return MOOD_DETAILS[val];
+      if (stepKey === "context") return CONTEXT_DETAILS[val];
+      return null;
+    }
     choicesBox.addEventListener("pointerdown", (e) => {
       const choice = e.target.closest(".choice-btn");
-      if (!choice || choice.dataset.stepKey !== "mood") return;
+      const stepKey = choice?.dataset.stepKey;
+      if (!choice || (stepKey !== "mood" && stepKey !== "context")) return;
       longPressTriggered = false; activeChoice = choice; choice.classList.add("holding");
       holdTimer = setTimeout(() => {
         longPressTriggered = true;
-        const info = MOOD_DETAILS[choice.dataset.val];
+        const info = getHoldDetails(stepKey, choice.dataset.val);
         if (info) { moodTooltipTitle.textContent = info.title; moodTooltipBody.textContent = info.desc; moodTooltip.classList.add("show"); haptic("impact", "light"); }
         choice.classList.remove("holding");
       }, 450);
     });
     ["pointerup", "pointercancel", "pointerleave"].forEach(ev => choicesBox.addEventListener(ev, clearHold));
-    choicesBox.addEventListener("contextmenu", (e) => { if (e.target.closest('.choice-btn[data-step-key="mood"]')) e.preventDefault(); });
+    choicesBox.addEventListener("contextmenu", (e) => { if (e.target.closest('.choice-btn[data-step-key="mood"], .choice-btn[data-step-key="context"]')) e.preventDefault(); });
     choicesBox.addEventListener("click", (e) => {
       const choice = e.target.closest(".choice-btn");
       if (!choice) return;
-      if (choice.dataset.stepKey === "mood" && longPressTriggered) { longPressTriggered = false; return; }
-      picks[choice.dataset.stepKey] = choice.dataset.val; haptic("select"); currentStep += 1; renderStep();
+      const stepKey = choice.dataset.stepKey;
+      if ((stepKey === "mood" || stepKey === "context") && longPressTriggered) { longPressTriggered = false; return; }
+      picks[stepKey] = choice.dataset.val; haptic("select"); currentStep += 1; renderStep();
     });
     renderStep(); renderStats(); renderStreak();
   </script>
