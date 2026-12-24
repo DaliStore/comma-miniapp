@@ -151,11 +151,13 @@
     .story-ico { font-size: 18px; line-height: 1.3; flex-shrink: 0; }
     .story-txt strong, .intro-list strong { color: var(--text); }
     .intro-title { margin: 0; font-size: 22px; font-weight: 800; line-height: 1.2; }
+    .intro-text { margin: 0; font-size: 14.5px; line-height: 1.5; color: #c8ceda; }
     .quote-box { border-left: 3px solid #8fb0ff; padding: 6px 0 6px 12px; font-size: 14px; color: var(--text); line-height: 1.48; }
     .plan-acc {
       border: 1px solid var(--border); background: rgba(255,255,255,.025);
       border-radius: 16px; overflow: hidden;
     }
+    .plan-acc.accent-card { border-color: rgba(143,176,255,.35); background: rgba(143,176,255,.06); }
     .plan-acc-btn {
       width: 100%; border: 0; background: transparent; color: var(--text); padding: 14px 16px;
       font-size: 15px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 10px;
@@ -167,6 +169,7 @@
     .plan-acc-panel { display: none; padding: 0 14px 14px; border-top: 1px solid rgba(255,255,255,.06); }
     .plan-acc.open .plan-acc-panel { display: block; padding-top: 12px; }
     .plan-acc-panel p { margin: 0 0 10px; font-size: 14px; line-height: 1.5; color: #d7dae0; }
+    .plan-acc-panel p:last-child { margin-bottom: 0; }
     .enemy-badge {
       display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px;
       border-radius: 999px; margin-bottom: 6px; letter-spacing: .04em;
@@ -361,6 +364,7 @@
     <div class="card">
       <div class="label">Шаг 1</div>
       <h2 class="intro-title">Узнай врага в лицо</h2>
+
       <div class="plan-acc open" data-acc>
         <button type="button" class="plan-acc-btn" aria-expanded="true">
           <span>🧠 Два «монстра»: физика и психология</span>
@@ -374,7 +378,7 @@
               <span>
                 <span class="enemy-badge small">1% проблемы</span><br>
                 <strong>Маленькое чудовище (Little Monster) — физическая тяга.</strong><br>
-                Физическая зависимость от никотина — это всего 1% проблемы. Никотин выводится из организма за несколько дней, и «маленькое чудовище» умирает само, если его не кормить.
+                Это та самая «ломка», но Карр настаивал: она едва заметна. Он сравнивал её не с болью, а с лёгким чувством голода или «пустоты» в желудке. Физическая зависимость от никотина — это всего 1% проблемы. Никотин выводится из организма за несколько дней, и «маленькое чудовище» умирает само, если его не кормить.
               </span>
             </li>
             <li>
@@ -382,12 +386,165 @@
               <span>
                 <span class="enemy-badge big">99% проблемы</span><br>
                 <strong>Большое чудовище (Big Monster) — психологическая зависимость.</strong><br>
-                Это иллюзия, созданная самим никотином: будто затяжка даёт расслабление, фокус или опору.
+                Это 99% проблемы. Это «промывание мозгов», которое заставляет тебя верить, что сигарета (или электронка) даёт тебе что-то ценное: удовольствие, расслабление, поддержку, помощь в концентрации. Карр говорил, что это иллюзия, созданная самим никотином.
               </span>
             </li>
           </ul>
         </div>
       </div>
+
+      <div class="plan-acc" data-acc>
+        <button type="button" class="plan-acc-btn" aria-expanded="false">
+          <span>🔄 Механизм ловушки: как это работает</span>
+          <span class="plan-acc-chev">›</span>
+        </button>
+        <div class="plan-acc-panel">
+          <p>Вот цикл, который Карр разбирал по косточкам:</p>
+          <ul class="intro-list">
+            <li><span>1️⃣</span><span><strong>Никотин создаёт пустоту.</strong> Когда уровень никотина в крови падает (через 30–60 минут после затяжки), ты начинаешь чувствовать лёгкий дискомфорт — то самое «чувство голода».</span></li>
+            <li><span>2️⃣</span><span><strong>Ты кормишь чудовище.</strong> Затяжка мгновенно (за 7 секунд) доставляет никотин, и дискомфорт проходит.</span></li>
+            <li><span>3️⃣</span><span><strong>Ты принимаешь облегчение за удовольствие.</strong> Это не удовольствие. Это снятие ломки, которую сам никотин и создал. Не-курильщик не чувствует этой «пустоты» и не нуждается в её «снятии».</span></li>
+            <li><span>4️⃣</span><span><strong>Ловушка затягивается.</strong> Каждая затяжка создаёт новую пустоту для следующей. Ты платишь деньги и здоровье, чтобы вернуться в нормальное состояние, в котором не-курильщик находится бесплатно всё время.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="plan-acc" data-acc>
+        <button type="button" class="plan-acc-btn" aria-expanded="false">
+          <span>🎭 Иллюзия «помощи» и «удовольствия»</span>
+          <span class="plan-acc-chev">›</span>
+        </button>
+        <div class="plan-acc-panel">
+          <div class="quote-box">Карр настаивал: сигарета не даёт ничего. Она не снимает стресс, не расслабляет, не помогает сосредоточиться. Она лишь временно убирает дискомфорт, который сама же и вызвала. Все «плюсы» — это обман, «промывание мозгов», которому мы подвергаемся с детства.</div>
+        </div>
+      </div>
+
+      <div class="plan-acc" data-acc>
+        <button type="button" class="plan-acc-btn" aria-expanded="false">
+          <span>⚔️ «Тяни-толкай» в голове</span>
+          <span class="plan-acc-chev">›</span>
+        </button>
+        <div class="plan-acc-panel">
+          <p>Карр описывал состояние курильщика как постоянное внутреннее противостояние: одна часть говорит «это грязно, дорого, вредно», другая — «это мой друг, моё удовольствие, моя опора».</p>
+          <p>Но обе стороны — это страх: страх, что без никотина ты не справишься, не расслабишься, не получишь удовольствия. Этот конфликт истощает и заставляет закурить снова.</p>
+        </div>
+      </div>
+
+      <div class="plan-acc" data-acc>
+        <button type="button" class="plan-acc-btn" aria-expanded="false">
+          <span>🧱 Почему сила воли не работает</span>
+          <span class="plan-acc-chev">›</span>
+        </button>
+        <div class="plan-acc-panel">
+          <p>Карр объяснял: метод силы воли терпит неудачу, потому что он не убирает «большое чудовище». Ты продолжаешь верить, что жертвуешь чем-то ценным. Это ощущение потери и лишения и есть настоящая причина страданий, а не физическая ломка. Пока эта вера жива, ты будешь бороться с собой и проигрывать.</p>
+        </div>
+      </div>
+
+      <div class="plan-acc accent-card" data-acc>
+        <button type="button" class="plan-acc-btn" aria-expanded="false">
+          <span>💡 Суть выхода</span>
+          <span class="plan-acc-chev">›</span>
+        </button>
+        <div class="plan-acc-panel">
+          <div class="quote-box">Единственный способ — уничтожить «большое чудовище», то есть разоблачить иллюзию. Понять, что там пусто, что ты ничего не теряешь, а только освобождаешься. Когда это понимание становится полным, желание курить исчезает само, без борьбы и силы воли.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="label">Шаг 2</div>
+      <h2 class="intro-title">Решение и среда</h2>
+      <p class="intro-text">Следуй по пунктам и уничтожай зависимость на корню.</p>
+
+      <div class="plan-acc" data-acc>
+        <button type="button" class="plan-acc-btn" aria-expanded="false">
+          <span>🔨 Точка невозврата с девайсами</span>
+          <span class="plan-acc-chev">›</span>
+        </button>
+        <div class="plan-acc-panel">
+          <p>Разберись со всеми курительными устройствами: сигаретами, электронками и под-системами.</p>
+          <p>Не прячь «на чёрный день» — разорви, сломай, уничтожь. Физическое действие закрепляет решение в голове сильнее любых мыслей.</p>
+        </div>
+      </div>
+
+      <div class="plan-acc" data-acc>
+        <button type="button" class="plan-acc-btn" aria-expanded="false">
+          <span>🧭 Новые тропинки вместо старых петель</span>
+          <span class="plan-acc-chev">›</span>
+        </button>
+        <div class="plan-acc-panel">
+          <p>Первое время меняй маршруты и привычки целиком: не ходи старыми тропинками, где обычно курил.</p>
+          <p>Прокладывай новые маршруты: вместо перекура — вкусный чай, перед тренировкой — что-то вкусное и сразу на разминку.</p>
+          <p>Пока идёшь по старым дорожкам, мозг ждёт привычный триггер; новые дороги ломают автопилот.</p>
+        </div>
+      </div>
+
+      <div class="plan-acc" data-acc>
+        <button type="button" class="plan-acc-btn" aria-expanded="false">
+          <span>📝 Листок антипамяти</span>
+          <span class="plan-acc-chev">›</span>
+        </button>
+        <div class="plan-acc-panel">
+          <p>Выпиши на листочек всё, что ненавидел в никотине, и держи его при себе.</p>
+          <p>У зависимости есть подлое свойство: со временем она стирает худшее и оставляет в памяти только «красивое». Этот лист — твой якорь трезвости.</p>
+        </div>
+      </div>
+
+      <div class="plan-acc" data-acc>
+        <button type="button" class="plan-acc-btn" aria-expanded="false">
+          <span>🌊 Счастливый некурящий с первых часов</span>
+          <span class="plan-acc-chev">›</span>
+        </button>
+        <div class="plan-acc-panel">
+          <p>Перестань смотреть на это как на «бросание» и жертву.</p>
+          <p>Когда видишь все уловки и просто отказываешься, кайф начинается сразу — с понимания, что ты больше не в ловушке.</p>
+        </div>
+      </div>
+
+      <div class="plan-acc accent-card" data-acc>
+        <button type="button" class="plan-acc-btn" aria-expanded="false">
+          <span>👀 Правда о курящих и некурящих</span>
+          <span class="plan-acc-chev">›</span>
+        </button>
+        <div class="plan-acc-panel">
+          <div class="quote-box">Перестань смотреть на курящих как на людей, которые наслаждаются. Они не получают удовольствие — они лишь убирают ломку от прошлого курения. На самом деле они очень сильно завидуют некурящим, но боятся выйти из системы, а ты уже нет.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="label">Шаг 3</div>
+      <h2 class="intro-title">Закрепление: ты уже свободен</h2>
+
+      <div class="plan-acc" data-acc>
+        <button type="button" class="plan-acc-btn" aria-expanded="false">
+          <span>🧠 Эмоциональная тяга: напоминай себе, что там пусто</span>
+          <span class="plan-acc-chev">›</span>
+        </button>
+        <div class="plan-acc-panel">
+          <ul class="intro-list">
+            <li><span>•</span><span>Никотин не даёт ничего: ни расслабления, ни концентрации, ни поддержки.</span></li>
+            <li><span>•</span><span>Ты не борешься и не терпишь — ты не кормишь монстра.</span></li>
+            <li><span>•</span><span>Ты уже свободен — с момента решения. Не «станешь» — уже.</span></li>
+            <li><span>•</span><span>Когда приходит мысль «может, покурить?» — скажи: «Это монстр. Он просит внимание. Я не кормлю. Там пусто. Я проверял.»</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="plan-acc accent-card" data-acc>
+        <button type="button" class="plan-acc-btn" aria-expanded="false">
+          <span>🌊 Физическая тяга — это волна. Приложение помогает её пройти</span>
+          <span class="plan-acc-chev">›</span>
+        </button>
+        <div class="plan-acc-panel">
+          <ul class="intro-list">
+            <li><span>•</span><span>Тяга — это волна: накатывает → держится 2–5 минут → уходит. Ты не борешься — ты даёшь ей пройти.</span></li>
+            <li><span>•</span><span>Когда накрыло — открой приложение: оно проведёт тебя через волну (дыхание, вода, точка, переключение).</span></li>
+            <li><span>•</span><span>Не обдумывай. Не копай. Не проверяй. Просто делай то, что говорит приложение — и волна уйдёт.</span></li>
+          </ul>
+        </div>
+      </div>
+
       <button type="button" class="ready-btn" id="readyBtn">Я готов</button>
     </div>
   </section>
